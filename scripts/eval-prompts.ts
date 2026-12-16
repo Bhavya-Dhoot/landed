@@ -30,10 +30,11 @@ if (!providers.length) {
 
 interface Row { provider: string; step: string; runs: number; firstTry: number; repaired: number; failed: number; tokensIn: number; tokensOut: number; latency: number; extra: number }
 const rows: Row[] = [];
+const perRun: { provider: string; runs: number; calls: number; tokens: number; ms: number; complete: number }[] = [];
 const extraName: Record<string, string> = { intake: "—", assumptions: "citations rejected", redteam: "claims dropped" };
 
 for (const p of providers) {
-  const deps = { ...baseDeps([p]), routerOpts: { baseBackoffMs: 4000 } };
+  const deps = { ...baseDeps([p]), routerOpts: { baseBackoffMs: 4000, timeoutMs: 150_000 } };
   const acc: Record<string, Row> = {};
   const add = (t: AppTrace, extra = 0) => {
     const r = (acc[t.step] ??= { provider: `${p.name}/${p.model}`, step: t.step, runs: 0, firstTry: 0, repaired: 0, failed: 0, tokensIn: 0, tokensOut: 0, latency: 0, extra: 0 });
@@ -46,21 +47,33 @@ for (const p of providers) {
     r.latency += t.latencyMs;
     r.extra += extra;
   };
+  const run = { provider: `${p.name}/${p.model}`, runs: 0, calls: 0, tokens: 0, ms: 0, complete: 0 };
+  const tally = (...ts: AppTrace[]) => {
+    for (const t of ts) {
+      run.calls += t.attempts.length; // every HTTP call made, incl. retries and repair calls
+      run.tokens += (t.inputTokens ?? 0) + (t.outputTokens ?? 0);
+      run.ms += t.latencyMs;
+    }
+  };
   for (const fx of fixtures()) {
     for (let i = 0; i < N; i++) {
+      run.runs++;
       process.stdout.write(`${p.name} ${fx.id} #${i + 1}… `);
       // no fixtureId → a failure is counted as a failure, not silently replaced by the fixture
       const a = await runIntake(deps, { brief: fx.brief });
       add(a.trace);
-      if (!a.spec) { console.log("intake failed"); continue; }
+      if (!a.spec) { tally(a.trace); console.log("intake failed"); continue; }
       const b = await runAssumptions(deps, { spec: a.spec });
       add(b.trace, b.citationVerdicts.filter((v) => !v.accepted).length);
       const c = await runRedteam(deps, { input: b.input });
       add(c.trace, c.dropped.length);
+      tally(a.trace, b.trace, c.trace);
+      if ([a, b, c].every((x) => x.trace.servedBy === "llm")) run.complete++;
       console.log("ok");
     }
   }
   rows.push(...Object.values(acc));
+  perRun.push(run);
 }
 
 const pctS = (a: number, b: number) => (b ? `${Math.round((100 * a) / b)}%` : "—");
@@ -72,6 +85,12 @@ const md = [
   "| Provider / model | Step | Runs | Schema-valid 1st try | Needed repair | Failed → fallback | Avg tokens in/out | Avg latency | Validator hits |",
   "|---|---|---|---|---|---|---|---|---|",
   ...rows.map((r) => `| ${r.provider} | ${r.step} | ${r.runs} | ${pctS(r.firstTry, r.runs)} | ${pctS(r.repaired, r.runs)} | ${pctS(r.failed, r.runs)} | ${Math.round(r.tokensIn / r.runs)} / ${Math.round(r.tokensOut / r.runs)} | ${(r.latency / r.runs / 1000).toFixed(1)} s | ${r.extra} ${extraName[r.step]} |`),
+  "",
+  "## Per full run (intake → assumptions → red team)",
+  "",
+  "| Provider / model | Runs | All 3 steps served by the LLM | Avg LLM calls / run (incl. retries + repairs) | Avg tokens / run | Avg LLM time / run |",
+  "|---|---|---|---|---|---|",
+  ...perRun.map((r) => `| ${r.provider} | ${r.runs} | ${pctS(r.complete, r.runs)} | ${(r.calls / r.runs).toFixed(1)} | ${Math.round(r.tokens / r.runs)} | ${(r.ms / r.runs / 1000).toFixed(1)} s |`),
   "",
   "Failed steps fall back to the guided form (intake), the regional default template (assumptions) or rule-based grounded claims (red team), so a run never dead-ends.",
   "",

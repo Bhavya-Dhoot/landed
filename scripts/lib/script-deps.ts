@@ -39,7 +39,7 @@ export function baseDeps(providers: LlmProvider[]): PipelineDeps {
 /** Each free provider on its own (so evals and recordings name exactly one model). */
 export function singleProviders(env = process.env): LlmProvider[] {
   return [
-    geminiProvider(env.GEMINI_API_KEY, env.GEMINI_MODEL ?? "gemini-2.5-flash"),
+    geminiProvider(env.GEMINI_API_KEY, env.GEMINI_MODEL ?? "gemini-3.6-flash"),
     openAiCompatProvider("openrouter", env.OPENROUTER_API_KEY, env.OPENROUTER_MODEL ?? "openai/gpt-oss-20b:free"),
     openAiCompatProvider("groq", env.GROQ_API_KEY, env.GROQ_MODEL ?? "openai/gpt-oss-20b"),
     ollamaProvider(env.OLLAMA_BASE_URL, env.OLLAMA_MODEL ?? "qwen3:14b"),

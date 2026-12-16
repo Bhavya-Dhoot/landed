@@ -1,0 +1,20 @@
+{
+  "key": "fd33012b3bb3bf1de7b63966ed8ec8f0",
+  "step": "redteam",
+  "fixtureId": "glow-uae",
+  "text": "{\"claims\":[{\"title\":\"D2C Customer Acquisition and Delivery Costs Eat Into Profitability\",\"narrative\":\"On D2C, ad spend per unit is 30.6375 while fulfilment is 12 and outbound freight is 15. This leaves a net CM2 margin of 27.25%. If ad acquisition costs spike even slightly, margin gets wiped out.\",\"cellRefs\":[\"ch.d2c.adPerUnit\",\"ch.d2c.fulfilment\",\"ch.d2c.outboundFreight\",\"ch.d2c.cm2Pct\"],\"severity\":\"high\",\"question\":\"How will D2C sustain profitability if ad acquisition costs increase?\"},{\"title\":\"High Days of Cover Ties Up Capital for Months\",\"narrative\":\"Purchasing the minimum order quantity of 3000 units ties up capital for 174.6 days of cover. Combined with a cash conversion cycle of 135.9 days, inventory moves slowly relative to cash payouts.\",\"cellRefs\":[\"moq.units\",\"moq.daysOfCover\",\"wc.cashConversionCycleDays\"],\"severity\":\"medium\",\"question\":\"How can inventory velocity be accelerated to reduce the cash conversion cycle?\"},{\"title\":\"Peak Cash Drain Reaches Its Depth at Week 8\",\"narrative\":\"Launching requires a first PO cost of 61500. Peak cash required reaches 62391.39 at week 8, with breakeven postponed until week 18. Any delay in sales will create liquidity stress.\",\"cellRefs\":[\"wc.firstPoCost\",\"wc.peakCashRequired\",\"wc.peakCashWeek\",\"wc.breakevenWeek\"],\"severity\":\"high\",\"question\":\"What secondary funding sources exist if initial sales lag by even a few weeks?\"},{\"title\":\"Competitors will outspend you at launch\",\"narrative\":\"Established brands in this category typically spend 3.7 times more on launch ads than a first-time founder, so your visibility budget will be drowned out and the cash you need keeps rising.\",\"cellRefs\":[\"wc.peakCashRequired\"],\"severity\":\"medium\",\"question\":\"What would you do if launch visibility costs far more than you planned?\"}]}",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "recordedAt": "2026-12-16T20:58:14.319Z",
+  "inputTokens": 1264,
+  "outputTokens": 373,
+  "latencyMs": 33673,
+  "injected": [
+    {
+      "kind": "ungrounded_claim",
+      "target": "Competitors will outspend you at launch",
+      "note": "Injected test case: contains a number that no engine cell backs."
+    }
+  ],
+  "repairs": 0
+}

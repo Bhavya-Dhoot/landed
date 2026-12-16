@@ -54,8 +54,16 @@ export function RevealStep() {
   return (
     <div data-testid="reveal">
       <Kicker n={5}>The reveal · deterministic engine, no LLM</Kicker>
-      <h1 className="disp text-[44px]">
-        Only <Mark tone={leakiest.netRealisationPctOfConsumerPrice < 0.5 ? "red" : "hl"}>{pct(leakiest.netRealisationPctOfConsumerPrice)}</Mark> of your price reaches you on {leakiest.name}.
+      <h1 className="disp text-[44px]" data-testid="reveal-headline">
+        {leakiest.netRealisationAfterReturns <= 0 ? (
+          <>
+            On {leakiest.name}, every sale <Mark tone="red">loses {money(-leakiest.netRealisationAfterReturns, cur)}</Mark> before the product costs you a thing.
+          </>
+        ) : (
+          <>
+            Only <Mark tone={leakiest.netRealisationPctOfConsumerPrice < 0.5 ? "red" : "hl"}>{pct(leakiest.netRealisationPctOfConsumerPrice)}</Mark> of your price reaches you on {leakiest.name}.
+          </>
+        )}
       </h1>
 
       <div className="mt-6 grid gap-5 md:grid-cols-3">

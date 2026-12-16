@@ -16,10 +16,10 @@ L0 inform → L1 suggest (agent) → L2 confirm → L3 decide (founder only) →
 ## Evidence it works
 MEASURED: calibration scores, decisions changed after the reveal, and survey quotes from the user tests (`docs/USER_TEST_PROTOCOL.md`).
 
-For reference, the sample founders' blind calls vs the model (fictional fixtures, engine output):
+For reference, the sample founders' blind calls vs the model in the recorded demo (fictional brands; engine output on Gemini-drafted assumptions):
 
-| Sample | Guess vs model, cash needed | Biggest CM2 miss |
-|---|---|---|
-| Nourish Bar (IN) | ₹1.5 L guessed → ₹2.55 L (1.7×) | Own D2C: 45 % guessed → −15.6 % |
-| Kombu (FR) | €8,000 → €15,547 (1.9×) | Own D2C: 50 % → −16.9 % |
-| Glow Serum (AE) | AED 60,000 → AED 71,045 (1.2×) | Own D2C: 55 % → 20.9 % |
+| Sample | Cash needed: guess → model | Biggest CM2 miss | Calibration score |
+|---|---|---|---|
+| Nourish Bar (IN) | ₹1.5 L → ₹2.83 L (1.9×) | D2C: 45 % guessed → −81 % | 21 / 100 |
+| Kombu (FR) | €8,000 → €13,888 (1.7×) | D2C: 50 % → −70 % | 32 / 100 |
+| Glow Serum (AE) | AED 60,000 → AED 62,391 (1.0×) | D2C: 55 % → 27 % | 76 / 100 |

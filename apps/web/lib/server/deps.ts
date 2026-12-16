@@ -28,6 +28,8 @@ export function makeDeps(): PipelineDeps {
     pack: SERVER_DATA.pack.entries,
     snapshots: SERVER_DATA.snapshots,
     prompts: PROMPTS,
+    // Thinking models (Gemini 3.x Flash) can need well over 45 s for the long assumptions step.
+    routerOpts: { timeoutMs: Number(process.env.LANDED_LLM_TIMEOUT_MS ?? 100_000) },
     includePrompts: process.env.NODE_ENV === "development",
   };
 }

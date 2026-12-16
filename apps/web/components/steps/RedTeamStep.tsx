@@ -19,7 +19,7 @@ export function RedTeamStep() {
     setBusy(true);
     setError(null);
     try {
-      s.applyRedteam(await api.redteam(m.input, s.fixtureId));
+      s.applyRedteam(await api.redteam(m.input, s.fixtureId, Object.keys(s.edits).length > 0));
     } catch (e) {
       setError((e as Error).message);
     } finally {

@@ -5,6 +5,7 @@ import { makeDeps } from "@/lib/server/deps";
 import { runAssumptions } from "@/lib/server/pipeline";
 
 export const runtime = "nodejs";
+export const maxDuration = 300; // seconds; one LLM step can retry and fail over
 const Body = z.object({ spec: IntakeSpecZ, fixtureId: z.string().optional(), answers: z.record(z.string().max(300)).optional() });
 
 export async function POST(req: Request) {

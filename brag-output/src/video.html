@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=JetBrains+Mono:wght@400;700&family=Patrick+Hand&display=block" rel="stylesheet">
+<style>
+  :root { --ink:#0a0a0a; --paper:#f0ede8; --muted:#6f6c66; --accent:#c8ff00; --red:#d92d20; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:var(--paper); color:var(--ink); }
+  #stage { position:absolute; inset:0; overflow:hidden; background:var(--paper); }
+  #grid { position:absolute; inset:0; background-image: linear-gradient(rgba(10,10,10,.07) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(10,10,10,.07) 1.5px, transparent 1.5px); background-size:60px 60px; }
+  #grain { position:absolute; inset:0; opacity:.35; mix-blend-mode:multiply; }
+  .scene { position:absolute; inset:0; display:none; }
+  svg.ink { position:absolute; inset:0; overflow:visible; pointer-events:none; }
+  svg.ink path { fill:none; stroke:var(--ink); stroke-linecap:round; stroke-linejoin:round; }
+  .t { position:absolute; will-change:clip-path, transform, opacity; transform-origin:left center; }
+  .hand { font-family:'Patrick Hand', cursive; }
+  .disp { font-family:'Archivo', sans-serif; font-weight:800; letter-spacing:-.04em; line-height:.95; }
+  .mono { font-family:'JetBrains Mono', monospace; }
+  .mk { position:relative; display:inline-block; z-index:0; }
+  .mk > i { position:absolute; left:-.06em; right:-.06em; top:.5em; bottom:-.02em; background:var(--accent); z-index:-1; transform-origin:left center; transform:scaleX(0) skewX(-6deg); }
+  .mk.red > i { background:#ffc9c4; }
+  .mk.full > i { top:.04em; bottom:-.04em; }
+  .stamp { border:6px double currentColor; padding:4px 18px; font-family:'JetBrains Mono', monospace; font-weight:700; letter-spacing:.18em; text-transform:uppercase; transform-origin:center; }
+  .hud { position:absolute; font-family:'JetBrains Mono', monospace; font-size:20px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); z-index:40; }
+  .win { position:absolute; overflow:hidden; background:#f0ede8; }
+  .win .inner { position:absolute; left:0; top:0; width:1440px; height:810px; transform-origin:0 0; }
+  .win img { position:absolute; left:0; top:0; width:1440px; height:810px; }
+  #cursor { position:absolute; left:0; top:0; width:54px; height:64px; z-index:50; transform-origin:8px 6px; display:none; }
+  #wipe { position:absolute; inset:0; z-index:60; pointer-events:none; overflow:visible; }
+  #wipe path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .dark .hud { color:#8a8a8a; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="grid"></div>
+  <svg id="grain" width="1920" height="1080"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .18 0"/></filter><rect width="1920" height="1080" filter="url(#n)"/></svg>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+  <div id="scenes"></div>
+  <div class="hud" id="hud-a" style="left:120px;top:56px">LANDED · first-PO cash agent</div>
+  <div class="hud" id="hud-b" style="right:120px;top:56px"></div>
+  <svg id="cursor" viewBox="0 0 54 64"><path d="M6 4 L6 50 L18 39 L27 59 L36 55 L27 35 L44 35 Z" fill="#fbfaf7" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round"/></svg>
+  <svg id="wipe" width="1920" height="1080"><path id="wipe-p" pathLength="1"/></svg>
+</div>
+<script>
+// ------------------------------------------------------------------ utils (from the Doodle engine)
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+const spring = x => x <= 0 ? 0 : 1 - Math.exp(-x * 8) * Math.cos(x * 20);
+let _s = 20261217; const rnd = () => (_s = (_s * 16807) % 2147483647) / 2147483647;
+const J = a => (rnd() - .5) * 2 * a;
+const f1 = v => v.toFixed(1);
+const P = (x, y) => `${f1(x)} ${f1(y)}`;
+const SFX = [];
+const BEAT = 0.6, BAR = 2.4;
+
+function line(x1, y1, x2, y2, b = 5) { const mx = (x1 + x2) / 2 + J(b), my = (y1 + y2) / 2 + J(b); return `M${P(x1 + J(2), y1 + J(2))} Q${P(mx, my)} ${P(x2 + J(2), y2 + J(2))}`; }
+function rectP(x, y, w, h, o = 9) { return [line(x - o*rnd(), y, x + w + o*rnd(), y), line(x + w, y - o*rnd(), x + w, y + h + o*rnd()), line(x + w + o*rnd(), y + h, x - o*rnd(), y + h), line(x, y + h + o*rnd(), x, y - o*rnd())].join(' '); }
+function circleP(cx, cy, r, turn = 1.1, a0 = -2.2) { const n = 56; let d = ''; for (let i = 0; i <= n; i++) { const a = a0 + (i / n) * Math.PI * 2 * turn, rr = r * (1 + J(.025) + (i / n) * .05); d += (i ? ' L' : 'M') + P(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } return d; }
+function ellipseP(cx, cy, rx, ry) { return circleP(0, 0, 1000, 1.1).replace(/(-?\d+\.\d) (-?\d+\.\d)/g, (m, x, y) => `${f1(cx + x / 1000 * rx)} ${f1(cy + y / 1000 * ry)}`); }
+function arrowP(x1, y1, x2, y2, bend = 40, head = 24) { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); const cx = mx - dy / L * bend, cy = my + dx / L * bend; const a = Math.atan2(y2 - cy, x2 - cx); return `M${P(x1, y1)} Q${P(cx, cy)} ${P(x2, y2)} M${P(x2 - Math.cos(a - .5) * head, y2 - Math.sin(a - .5) * head)} L${P(x2, y2)} L${P(x2 - Math.cos(a + .5) * head, y2 - Math.sin(a + .5) * head)}`; }
+const checkP = (x, y, s) => `M${P(x, y + s*.5)} L${P(x + s*.35, y + s*.88)} L${P(x + s, y)}`;
+function zigFill(x, y, w, h, rows) { let d = `M${P(x, y)}`; for (let i = 1; i <= rows; i++) d += ` L${P(i % 2 ? x + w : x, y + (h * i) / rows + J(20))}`; return d; }
+const SVGNS = 'http://www.w3.org/2000/svg';
+
+// ------------------------------------------------------------------ scene engine (Doodle engine + windows, camera, cursor)
+const scenes = [];
+class Scene {
+  constructor(t0, t1, chapter, opts = {}) {
+    Object.assign(this, { t0, t1, chapter, tracks: [], hooks: [], dark: !!opts.dark, cursor: null });
+    this.el = document.createElement('div'); this.el.className = 'scene';
+    if (this.dark) this.el.style.background = '#0a0a0a';
+    this.svg = document.createElementNS(SVGNS, 'svg'); this.svg.setAttribute('class', 'ink'); this.svg.setAttribute('width', 1920); this.svg.setAttribute('height', 1080);
+    this.fills = document.createElementNS(SVGNS, 'g');
+    this.g = document.createElementNS(SVGNS, 'g'); this.g.setAttribute('filter', 'url(#boil)');
+    this.svg.append(this.fills, this.g); this.el.append(this.svg);
+    document.getElementById('scenes').append(this.el); scenes.push(this);
+  }
+  path(d, at, dur = .5, o = {}) {
+    const p = document.createElementNS(SVGNS, 'path');
+    p.setAttribute('d', d); p.setAttribute('pathLength', 1);
+    p.style.strokeWidth = o.w || 5; if (o.color) p.style.stroke = o.color;
+    p.style.strokeDasharray = '1 1';
+    (o.parent || this.g).append(p);
+    this.tracks.push({ kind: 'draw', el: p, at, dur, pen: o.pen !== false, space: o.space || null });
+    if (dur >= .3 && !o.quiet) SFX.push({ t: this.t0 + at, type: 'scribble', x: dur });
+    return p;
+  }
+  text(x, y, html, cls, at, o = {}) {
+    const d = document.createElement('div'); d.className = 't ' + cls; d.innerHTML = html;
+    Object.assign(d.style, { left: x + 'px', top: y + 'px' }, o.style || {});
+    if (o.w) d.style.width = o.w + 'px';
+    if (o.rot) d.dataset.rot = o.rot;
+    (o.parent || this.el).append(d);
+    const anim = o.anim || 'write';
+    const dur = o.dur || (anim === 'write' ? Math.max(.45, d.textContent.length * .028) : .45);
+    this.tracks.push({ kind: anim, el: d, at, dur });
+    d.querySelectorAll('.mk > i').forEach((m, k) => this.tracks.push({ kind: 'marker', el: m, at: at + dur + .08 + k * .2, dur: .35 }));
+    if (anim === 'pop') SFX.push({ t: this.t0 + at, type: 'pop', x: o.pitch || 0 });
+    if (anim === 'stamp') SFX.push({ t: this.t0 + at + .12, type: 'stamp' });
+    return d;
+  }
+  // a real app screenshot in a hand-drawn window, with a camera
+  win(src, x, y, w, keys) {
+    const h = w * 810 / 1440, s0 = w / 1440;
+    const frame = this.path(rectP(x - 6, y - 6, w + 12, h + 12, 10), 0, .45, { w: 4, quiet: true, pen: false });
+    const el = document.createElement('div'); el.className = 'win'; Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    const inner = document.createElement('div'); inner.className = 'inner';
+    const img = document.createElement('img'); img.src = src; inner.append(img);
+    const ov = document.createElementNS(SVGNS, 'svg'); ov.setAttribute('class', 'ink'); ov.setAttribute('width', 1440); ov.setAttribute('height', 810);
+    const og = document.createElementNS(SVGNS, 'g'); og.setAttribute('filter', 'url(#boil)'); ov.append(og);
+    inner.append(ov); el.append(inner); this.el.insertBefore(el, this.svg);
+    const W = { x, y, w, h, s0, el, inner, og, keys, imgs: [img], tx: 0, ty: 0, k: 1 };
+    W.cam = u => {
+      let a = keys[0], b = keys[0];
+      for (const kf of keys) { if (kf.t <= u) a = kf; }
+      b = keys.find(kf => kf.t > u) || a;
+      const q = a === b ? 1 : eio(seg(u, a.t + (a.hold || 0), b.t));
+      const cx = a.cx + (b.cx - a.cx) * q, cy = a.cy + (b.cy - a.cy) * q, k = a.k + (b.k - a.k) * q;
+      const sc = s0 * k;
+      W.tx = clamp(w / 2 - cx * sc, w - 1440 * sc, 0); W.ty = clamp(h / 2 - cy * sc, h - 810 * sc, 0); W.k = k;
+      inner.style.transform = `translate(${f1(W.tx)}px, ${f1(W.ty)}px) scale(${sc.toFixed(4)})`;
+    };
+    W.toScreen = (px, py) => [x + W.tx + px * s0 * W.k, y + W.ty + py * s0 * W.k];
+    W.swap = (src2, at) => { const i2 = document.createElement('img'); i2.src = src2; i2.style.opacity = 0; inner.insertBefore(i2, ov); W.imgs.push(i2); this.hooks.push(u => { i2.style.opacity = u >= at ? 1 : 0; }); return i2; };
+    // entrance: window drops in
+    this.hooks.push(u => { const p = clamp(u / .45); el.style.opacity = p > 0 ? 1 : 0; el.style.transform = `translateY(${f1((1 - eo(p)) * 40)}px)`; W.cam(u); });
+    return W;
+  }
+  // cursor keyframes in window coordinates: [{t, x, y, click?}]
+  cursorOn(W, keys) {
+    this.cursor = { W, keys };
+    keys.filter(k => k.click).forEach(k => SFX.push({ t: this.t0 + k.t, type: 'click' }));
+  }
+  on(fn) { this.hooks.push(fn); }
+  update(u) {
+    for (const fn of this.hooks) fn(u);
+    for (const k of this.tracks) {
+      const p = seg(u, k.at, k.at + k.dur), s = k.el.style, rot = +(k.el.dataset.rot || 0);
+      switch (k.kind) {
+        case 'draw': s.strokeDashoffset = 1 - eo(p); s.opacity = p > 0 ? 1 : 0; break;
+        case 'grow': s.transform = `scaleX(${eo(p)})`; break;
+        case 'write': s.clipPath = `inset(-30% ${f1((1 - p) * 100)}% -30% -2%)`; s.opacity = p > 0 ? 1 : 0; s.transform = rot ? `rotate(${rot}deg)` : ''; break;
+        case 'fade': s.opacity = p; s.transform = `translateY(${f1((1 - eo(p)) * 24)}px) rotate(${rot}deg)`; break;
+        case 'pop': { const x = u - k.at; const sc = x <= 0 ? 0 : spring(x * 1.1); s.opacity = x > 0 ? 1 : 0; s.transform = `scale(${sc.toFixed(3)}) rotate(${rot}deg)`; break; }
+        case 'stamp': { const x = u - k.at; const q = clamp(x / .16); s.opacity = x > 0 ? 1 : 0; s.transform = `scale(${(2.4 - 1.4 * eo(q)).toFixed(3)}) rotate(${rot}deg)`; break; }
+        case 'marker': s.transform = `scaleX(${eo(p)}) skewX(-6deg)`; break;
+        case 'wipeout': s.transform = `scaleX(${(1 - eo(p)).toFixed(3)})`; break;
+      }
+    }
+    // pen performer: the cursor rides the tip of whichever stroke is being drawn, else follows cursor keys
+    const cur = document.getElementById('cursor');
+    let pos = null, press = 0;
+    const active = this.tracks.find(k => k.kind === 'draw' && k.pen && u >= k.at && u < k.at + k.dur);
+    if (this.cursor) {
+      const { W, keys } = this.cursor;
+      let a = keys[0], b = keys[0];
+      for (const kf of keys) if (kf.t <= u) a = kf;
+      b = keys.find(kf => kf.t > u) || a;
+      const q = a === b ? 1 : eio(seg(u, a.t, b.t));
+      pos = W.toScreen(a.x + (b.x - a.x) * q, a.y + (b.y - a.y) * q);
+      for (const kf of keys) if (kf.click) press = Math.max(press, 1 - Math.abs(u - kf.t) / .12);
+      if (u < keys[0].t || u > keys[keys.length - 1].t + .5) pos = null;
+    }
+    if (active) {
+      const L = active.el.getTotalLength(), pt = active.el.getPointAtLength(L * eo(seg(u, active.at, active.at + active.dur)));
+      const sp = pt.matrixTransform(active.el.getScreenCTM()); // the stage sits at the viewport origin, unscaled
+      pos = [sp.x, sp.y];
+    }
+    if (pos && !this.dark) { cur.style.display = 'block'; cur.style.transform = `translate(${f1(pos[0] - 6)}px, ${f1(pos[1] - 4)}px) scale(${(1 - .18 * clamp(press)).toFixed(3)})`; }
+    else cur.style.display = 'none';
+  }
+}
+
+function badge(S, x, y, n, at) { S.path(circleP(x, y, 36), at, .35, { w: 4, quiet: true }); S.text(x - 40, y - 27, String(n), 'mono', at + .2, { anim: 'pop', w: 80, style: { textAlign: 'center', fontSize: '36px', fontWeight: 700 } }); }
+
+// ------------------------------------------------------------------ 1 · hook (0–4.8): the price on the pack vs what reaches you
+{
+  const S = new Scene(0, 2 * BAR, 'the pack lies');
+  S.text(170, 175, 'Your co-packer wants 10,000 bars.', 'disp', .05, { style: { fontSize: '64px' } });
+  S.text(190, 360, 'On the pack', 'hand', .3, { style: { fontSize: '58px', color: '#6f6c66' } });
+  S.path(rectP(170, 450, 560, 300, 12) + ' ' + circleP(230, 510, 16, 1.05), .1, .6, { w: 6 });
+  S.text(230, 510, '₹60', 'disp', .35, { anim: 'pop', style: { fontSize: '230px' } });
+  S.text(210, 790, 'MRP · Nourish Bar, 40 g (fictional)', 'mono', .6, { anim: 'fade', style: { fontSize: '24px', color: '#6f6c66' } });
+  S.path(line(200, 630, 700, 580, 4), 1.25, .3, { w: 14, color: '#d92d20' });
+  S.path(arrowP(780, 580, 1060, 580, -60, 30), 1.6, .35, { w: 6 });
+  S.text(1100, 360, 'Reaches you on Amazon.in', 'hand', 1.75, { style: { fontSize: '58px' } });
+  S.text(1090, 520, '<span class="mk red"><i></i>₹15.47</span>', 'disp', 2.1, { anim: 'pop', pitch: 3, style: { fontSize: '200px', color: '#d92d20' } });
+  const det = S.text(1110, 790, 'after tax, fees, freight, returns', 'mono', 2.3, { anim: 'fade', style: { fontSize: '26px', color: '#6f6c66' } });
+  det.dataset.pass = '1'; // supporting detail; the number is the line to read
+  S.on(u => { const z = 1 + .03 * eo(seg(u, 0, 4.8)); S.el.style.transform = `scale(${z.toFixed(4)})`; S.el.style.transformOrigin = '45% 55%'; });
+}
+
+// ------------------------------------------------------------------ 2 · reveal (4.8–8.4): the name, and a cash curve that dips
+{
+  const S = new Scene(2 * BAR, 4 * BAR, 'meet');
+  S.text(150, 230, '<span class="mk"><i></i>LANDED</span>', 'disp', .05, { anim: 'pop', pitch: 5, style: { fontSize: '210px' } });
+  S.text(160, 470, 'Know your cash before you sign the MOQ.', 'hand', .25, { anim: 'pop', w: 760, style: { fontSize: '60px', lineHeight: 1.05 } });
+  // axis + a cash curve that goes under zero and stays there
+  S.path(line(1000, 640, 1780, 640, 2), .35, .3, { w: 4, quiet: true });
+  S.text(1690, 585, '₹0', 'mono', .5, { anim: 'fade', style: { fontSize: '44px', fontWeight: 700 } });
+  const curve = `M1010 630 C 1090 640, 1120 860, 1240 880 S 1420 830, 1520 760 S 1680 700, 1760 690`;
+  S.path(curve, .35, 1.1, { w: 7, color: '#0a0a0a' });
+  S.path(circleP(1240, 880, 34), .9, .3, { w: 5, color: '#d92d20', pen: false });
+  S.text(1290, 900, 'peak cash you need', 'hand', 1.0, { anim: 'pop', style: { fontSize: '40px', color: '#d92d20' } });
+  S.path(line(165, 620, 760, 612, 3), 1.5, .5, { w: 6, color: '#0a0a0a' });
+  // the pen hatches the hole under zero: the cash you have to fund
+  const hatch = [[1080,650,1060,700],[1120,650,1090,760],[1160,650,1130,820],[1200,650,1170,860],[1240,650,1215,870],[1280,650,1260,868],[1320,650,1305,855],[1360,650,1350,835],[1400,650,1395,812],[1440,650,1438,790],[1480,650,1480,770]]
+    .map(([a,b,c,d]) => line(a, b, c, d, 2)).join(' ');
+  S.path(hatch, 2.05, 1.1, { w: 3, color: '#d92d20' });
+  S.on(u => { const z = 1 + .05 * eo(seg(u, 0, 4.8)); S.el.style.transform = `scale(${z.toFixed(4)})`; S.el.style.transformOrigin = '40% 55%'; });
+}
+
+// ------------------------------------------------------------------ 3 · you guess first (8.4–14.4): real blind call → calibration
+{
+  const S = new Scene(4 * BAR, 6.5 * BAR, '01 / 03 · guess first');
+  badge(S, 190, 210, 1, .05);
+  S.text(250, 172, 'You guess first.', 'disp', .15, { style: { fontSize: '76px' } });
+  S.text(160, 290, 'Before LANDED shows a single number.', 'hand', .3, { style: { fontSize: '40px', color: '#6f6c66' } });
+  const W = S.win('shots/blind.png', 160, 370, 1180, [
+    { t: 0, cx: 1000, cy: 430, k: 1.4 }, { t: .9, cx: 940, cy: 520, k: 2.1 },
+    { t: 2.1, cx: 940, cy: 520, k: 2.1 }, { t: 2.6, cx: 900, cy: 200, k: 1.75 }, { t: 4.4, cx: 1000, cy: 190, k: 1.9 }, { t: 6, cx: 760, cy: 420, k: 1.25 },
+  ]);
+  W.swap('shots/calibration.png', 2.3);
+  S.cursorOn(W, [{ t: .45, x: 1150, y: 300 }, { t: 1.2, x: 800, y: 598 }, { t: 1.3, x: 800, y: 598, click: true }, { t: 2.0, x: 820, y: 620 }]);
+  S.text(1380, 760, 'guess locked', 'stamp', 1.4, { anim: 'stamp', rot: -6, style: { fontSize: '30px', color: '#0a0a0a' } });
+  S.path(ellipseP(1202, 166, 150, 76), 2.6, .45, { w: 6, color: '#d92d20', parent: W.og });
+  S.text(1380, 470, 'Score 21 / 100.', 'disp', 2.7, { anim: 'pop', pitch: 4, style: { fontSize: '62px' } });
+  S.text(1380, 560, 'Needed 1.9× the guess.', 'hand', 2.85, { anim: 'pop', w: 440, style: { fontSize: '44px', lineHeight: 1.1 } });
+}
+
+// ------------------------------------------------------------------ 4 · made-up numbers get deleted (14.4–20.4)
+{
+  const S = new Scene(6.5 * BAR, 9 * BAR, '02 / 03 · no made-up numbers');
+  badge(S, 190, 210, 2, .05);
+  S.text(250, 172, 'Made-up numbers get caught.', 'disp', .15, { style: { fontSize: '76px' } });
+  S.text(160, 290, 'Checked against the source, word for word.', 'hand', .3, { style: { fontSize: '40px', color: '#6f6c66' } });
+  const W = S.win('shots/assumptions.png', 160, 370, 1180, [
+    { t: 0, cx: 1000, cy: 420, k: 1.3 }, { t: .8, cx: 1000, cy: 420, k: 2.0 },
+    { t: 2.1, cx: 1000, cy: 420, k: 2.0 }, { t: 2.6, cx: 1090, cy: 270, k: 2.1 }, { t: 4.4, cx: 1090, cy: 270, k: 2.25 }, { t: 6, cx: 900, cy: 420, k: 1.3 },
+  ]);
+  W.swap('shots/redteam.png', 2.3);
+  const circ = S.path(ellipseP(1000, 398, 352, 88), .9, .5, { w: 3.5, color: '#d92d20', parent: W.og });
+  S.on(u => { circ.style.visibility = u < 2.3 ? 'visible' : 'hidden'; });
+  const st4 = S.text(1080, 472, 'fake citation', 'stamp', 1.3, { anim: 'stamp', rot: -5, parent: W.inner, style: { fontSize: '17px', color: '#d92d20', background: '#fbfaf7', borderWidth: '4px', padding: '2px 10px' } });
+  st4.dataset.pass = '1'; // a label on the circled card; the title carries the message
+  S.on(u => { st4.style.visibility = u < 2.3 ? 'visible' : 'hidden'; });
+  S.path(line(860, 286, 1110, 283, 3), 2.6, .35, { w: 5, color: '#d92d20', parent: W.og });
+  S.text(1380, 520, 'An AI claim', 'hand', 2.7, { anim: 'pop', style: { fontSize: '44px' } });
+  S.text(1380, 580, '<span class="mk"><i></i>deleted:</span>', 'disp', 2.8, { anim: 'pop', pitch: 6, style: { fontSize: '74px' } });
+  S.text(1380, 680, 'unbacked number', 'hand', 2.9, { anim: 'pop', style: { fontSize: '44px', color: '#d92d20' } });
+}
+
+// ------------------------------------------------------------------ 5 · you make the call (20.4–26.4)
+{
+  const S = new Scene(9 * BAR, 11.5 * BAR, '03 / 03 · you decide');
+  badge(S, 190, 210, 3, .05);
+  S.text(250, 172, 'You make the call.', 'disp', .15, { style: { fontSize: '76px' } });
+  S.text(160, 290, 'Nothing pre-selected. Nothing written by AI.', 'hand', .3, { style: { fontSize: '40px', color: '#6f6c66' } });
+  const W = S.win('shots/decision-empty.png', 160, 370, 1180, [
+    { t: 0, cx: 720, cy: 520, k: 1.3 }, { t: .9, cx: 470, cy: 410, k: 2.15 }, { t: 3.2, cx: 500, cy: 410, k: 2.25 }, { t: 4.6, cx: 640, cy: 560, k: 1.6 }, { t: 6, cx: 700, cy: 560, k: 1.3 },
+  ]);
+  W.swap('shots/decision.png', 1.32);
+  // the founder's reason types in: a paper mask over the text slides away
+  const mask = document.createElement('div');
+  Object.assign(mask.style, { position: 'absolute', left: '432px', top: '366px', width: '420px', height: '38px', background: '#fbfaf7', transformOrigin: 'right center' });
+  W.inner.insertBefore(mask, W.og.parentNode);
+  S.tracks.push({ kind: 'wipeout', el: mask, at: 1.5, dur: 1.4 });
+  S.on(u => { mask.style.display = u < 1.32 ? 'none' : 'block'; });
+  SFX.push({ t: S.t0 + 1.5, type: 'type', x: 1.4 });
+  S.cursorOn(W, [{ t: .5, x: 900, y: 640 }, { t: 1.2, x: 236, y: 440 }, { t: 1.32, x: 236, y: 440, click: true }, { t: 1.6, x: 330, y: 500 }, { t: 3.0, x: 300, y: 520 }]);
+  S.path(checkP(1390, 380, 110), 3.0, .35, { w: 9, color: '#0a0a0a' });
+  S.text(1380, 520, 'Your words,', 'disp', 3.1, { anim: 'pop', pitch: 7, style: { fontSize: '64px' } });
+  S.text(1380, 590, 'in the memo.', 'disp', 3.2, { anim: 'pop', pitch: 8, style: { fontSize: '64px' } });
+  SFX.push({ t: S.t0 + 3.1, type: 'success' });
+}
+
+// ------------------------------------------------------------------ 6 · end card (26.4–30.0)
+{
+  const S = new Scene(11.5 * BAR, 13 * BAR, '', { dark: true });
+  S.text(160, 250, '<span class="mk full"><i></i>LANDED</span>', 'disp', .05, { anim: 'pop', style: { fontSize: '150px', color: '#0a0a0a' } });
+  S.text(160, 470, 'The agent does the sums.', 'disp', .12, { anim: 'fade', dur: .35, style: { fontSize: '92px', color: '#f0ede8' } });
+  S.text(160, 580, 'You make the calls.', 'disp', .2, { anim: 'fade', dur: .35, style: { fontSize: '92px', color: '#c8ff00' } });
+  S.text(165, 740, 'For first-time founders.', 'hand', .22, { anim: 'fade', dur: .3, style: { fontSize: '52px', color: '#f0ede8' } });
+  S.text(165, 815, 'Try the no-key demo.', 'mono', .28, { anim: 'fade', dur: .3, style: { fontSize: '40px', color: '#c8ff00' } });
+}
+
+// ------------------------------------------------------------------ wipes between scenes (the set's highlighter scribble)
+const CUTS = scenes.slice(1).map(s => s.t0);
+document.getElementById('wipe-p').setAttribute('d', zigFill(-260, -160, 2440, 1400, 11));
+CUTS.forEach(c => SFX.push({ t: c - .2, type: 'whoosh' }));
+const DURATION = scenes[scenes.length - 1].t1;
+
+function render(t) {
+  document.getElementById('turb').setAttribute('seed', 1 + (Math.floor(t * 10) % 5));
+  let cur = scenes[0];
+  for (const s of scenes) { const on = t >= s.t0 && t < s.t1; s.el.style.display = on ? 'block' : 'none'; if (on) cur = s; }
+  if (t >= DURATION) { cur = scenes[scenes.length - 1]; cur.el.style.display = 'block'; }
+  cur.update(t - cur.t0);
+  const dark = cur.dark;
+  document.getElementById('stage').classList.toggle('dark', dark);
+  document.getElementById('grid').style.opacity = dark ? 0 : 1;
+  document.getElementById('grain').style.opacity = dark ? 0 : .35;
+  document.getElementById('hud-a').style.visibility = dark ? 'hidden' : 'visible';
+  document.getElementById('hud-b').textContent = cur.chapter;
+  const w = document.getElementById('wipe-p');
+  let off = 1, vis = false, color = '#c8ff00';
+  for (const c of CUTS) if (t >= c - .4 && t < c + .4) { vis = true; off = t < c ? 1 - eio(seg(t, c - .4, c)) : -eio(seg(t, c, c + .4)); if (c === CUTS[CUTS.length - 1]) color = '#0a0a0a'; }
+  w.style.stroke = color; w.style.strokeWidth = 330; w.style.strokeDasharray = '1 1'; w.style.strokeDashoffset = off; w.style.opacity = vis ? 1 : 0;
+}
+window.render = render;
+window.DURATION = DURATION;
+window.SFX = SFX.sort((a, b) => a.t - b.t);
+window.MARKS = Object.fromEntries(scenes.map((s, i) => [`scene${i + 1}`, s.t0]));
+window.ready = document.fonts.ready
+  .then(() => Promise.all(['400 40px "Patrick Hand"', '800 100px Archivo', '500 40px Archivo', '700 40px Archivo', '400 20px "JetBrains Mono"', '700 20px "JetBrains Mono"'].map(f => document.fonts.load(f))))
+  .then(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))));
+</script>
+</body>
+</html>

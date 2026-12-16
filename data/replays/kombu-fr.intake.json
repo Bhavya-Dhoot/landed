@@ -1,0 +1,13 @@
+{
+  "key": "6686b93729badb09a84f9544f7747033",
+  "step": "intake",
+  "fixtureId": "kombu-fr",
+  "text": "{\"productName\":\"Kombu\",\"category\":\"beverage\",\"packLabel\":\"330 ml glass bottle\",\"currency\":\"EUR\",\"region\":\"FR\",\"statedConsumerPrice\":3.2,\"statedMoqUnits\":12000,\"statedShelfLifeDays\":120,\"channels\":[{\"id\":\"retail\",\"name\":\"Épiceries Fines & Organic Shops\",\"kind\":\"modern_trade\"},{\"id\":\"d2c\",\"name\":\"Own Website\",\"kind\":\"d2c\"}],\"missing\":[\"What margin does your regional distributor take?\",\"What does the contract brewer charge for tolling/processing per bottle?\",\"What are your estimated shipping and fulfillment costs for D2C orders?\"]}",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "recordedAt": "2026-12-16T20:50:44.482Z",
+  "inputTokens": 563,
+  "outputTokens": 141,
+  "latencyMs": 15089,
+  "repairs": 0
+}

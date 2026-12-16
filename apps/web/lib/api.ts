@@ -14,6 +14,7 @@ export const api = {
     post<IntakeResponse>("/api/intake", { brief, bomCsv: bomCsv || undefined, fixtureId: fixtureId ?? undefined }),
   assumptions: (spec: IntakeSpec, fixtureId: string | null, answers: Record<string, string>) =>
     post<AssumptionsResponse>("/api/assumptions", { spec, fixtureId: fixtureId ?? undefined, answers }),
-  redteam: (input: ModelInput, fixtureId: string | null) => post<RedTeamResponse>("/api/redteam", { input, fixtureId: fixtureId ?? undefined }),
+  redteam: (input: ModelInput, fixtureId: string | null, edited: boolean) =>
+    post<RedTeamResponse>("/api/redteam", { input, fixtureId: fixtureId ?? undefined, edited }),
   health: async (): Promise<HealthResponse> => (await fetch("/api/health")).json() as Promise<HealthResponse>,
 };

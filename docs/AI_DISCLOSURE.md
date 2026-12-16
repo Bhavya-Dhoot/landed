@@ -3,13 +3,13 @@
 ## Runtime (what the product uses when a founder runs it): free only
 | Step | Model | Provider | Plan | Role | Calls / run | Tokens / run (measured) |
 |---|---|---|---|---|---|---|
-| Intake parser | Gemini Flash (`GEMINI_MODEL`, default `gemini-2.5-flash`) | Google AI Studio | Free tier | Brief → structured spec (numbers only if literally stated) | 1 (+≤1 repair) | MEASURED |
-| Assumption builder | same | same | Free tier | Proposes every engine input with provenance + confidence | 1 (+≤1 repair) | MEASURED |
-| Red team | same | same | Free tier | Grounded pre-mortem prose (no numbers of its own) | 1 (+≤1 repair) | MEASURED |
+| Intake parser | Gemini 3.6 Flash (`GEMINI_MODEL=gemini-3.6-flash`) | Google AI Studio | Free tier | Brief → structured spec (numbers only if literally stated) | 1 (+≤1 repair) | ≈ 800 (528–844) |
+| Assumption builder | same | same | Free tier | Proposes every engine input with provenance + confidence | 1 (+≤1 repair) | ≈ 4,300 (3,561–5,550) |
+| Red team | same | same | Free tier | Grounded pre-mortem prose (no numbers of its own) | 1 (+≤1 repair) | ≈ 1,920 (1,637–2,262) |
 | Fallbacks | OpenRouter `openai/gpt-oss-20b:free` → Groq free `openai/gpt-oss-20b` → Ollama local `qwen3:14b` | OpenRouter / Groq / local | Free / local | Same roles when the primary fails (429/5xx retried twice, then failover) | 0 normally | — |
-| Demo mode | Recorded responses from MEASURED (model) on MEASURED (date). **Until recordings exist, demo mode serves the fictional fixture data and rule-based red-team claims, labelled "fixture"/"rules" in the run trace — no model is involved.** | — | — | Judges test with no key | 0 | 0 |
+| Demo mode | Recorded responses from **Gemini 3.6 Flash (free tier) on 16 Dec 2026** (`data/replays/`); the engine and both validators run live on them | — | — | Judges test with no key | 0 | 0 |
 
-**Total per run:** 3 LLM calls (max 6 with repairs), ≈ MEASURED tokens (see `docs/EVALS.md` once `pnpm eval` has run).
+**Total per run (measured on the 3 recorded runs):** 3 LLM calls, 0 repairs, **≈ 6,950 tokens** (5,861–8,656, excluding hidden thinking tokens), 1.8–4.0 min of model time. Details: `docs/EVALS.md`.
 **All arithmetic is deterministic TypeScript (`packages/engine`) — no model computes any number shown to a user.**
 
 ### Validators that sit between the models and the founder

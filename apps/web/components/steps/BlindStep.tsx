@@ -49,7 +49,7 @@ export function BlindStep() {
           )}
         </div>
       </section>
-      <Card seed="blind" tone="white" draw>
+      <Card seed="blind" tone="white">
         <div className="space-y-5" data-testid="blind-form">
           {spec.channels.map((c) => (
             <Field key={c.id} label={`${c.name}: your guess of CM2 %`}>

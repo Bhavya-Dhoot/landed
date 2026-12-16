@@ -16,6 +16,7 @@ Output shape:
 {"claims":[{"title":"≤ 90 chars","narrative":"20–600 chars","cellRefs":["moq.daysOfCover","moq.sellableWindowDays"],
   "severity":"high|medium|low","question":"ends with a question mark?"}]}
 Write channel ids (e.g. blinkit) rather than names that contain digits.
+Write money with its currency and at most 2 decimals (₹41.91, not -41.9118); write percentages as whole numbers (−82%).
 
 TOP_DRIVERS: {{top_drivers}}
 WARNINGS: {{warnings}}

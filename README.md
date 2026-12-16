@@ -9,12 +9,14 @@ Entry for the *AI Agents for Founders Challenge, HETIC 2026*.
 | | |
 |---|---|
 | **Try it (no key, demo mode)** | `<public URL>` · judge control room: `<public URL>/judge` |
-| **Video (≤ 3 min)** | `<youtube link>` |
+| **Video (≤ 3 min)** | `<youtube link>` · 30-second teaser: [brag-output/brag.mp4](brag-output/brag.mp4) |
 | **Architecture** | [docs/architecture.png](docs/architecture.png) |
 | **Docs** | [AI Disclosure](docs/AI_DISCLOSURE.md) · [Time-Saved Report](docs/TIME_SAVED_REPORT.md) · [Human Judgment](docs/HUMAN_JUDGMENT.md) · [Responsible AI](docs/RESPONSIBLE_AI.md) · [Evals](docs/EVALS.md) · [Engine](docs/ENGINE.md) |
 
 ## 30-second pitch
-Most first-time consumer brands model revenue on the price printed on the pack. On the fictional Nourish Bar sample, only **49.7 % of the ₹60 MRP reaches the brand on Blinkit**, the 10,000-unit MOQ is **169 days of stock against 60 sellable days**, and the founder needs **₹2.55 L in the bank, 1.7× their guess**. LANDED shows that in about 20 minutes, makes the founder commit a guess first, and leaves the go / modify / no-go call to them.
+Most first-time consumer brands model revenue on the price printed on the pack. In the recorded demo of the fictional Nourish Bar (₹60 MRP), **only ₹15.47 of each bar reaches the brand on Amazon.in**, every own-website order **loses ₹4.70 before the bar has cost anything** (shipping a single bar), and the founder needs **₹2.83 L in the bank, 1.9× their guess**. LANDED shows that in minutes, makes the founder commit a guess first, deletes any number it can't ground, and leaves the go / modify / no-go call to them.
+
+(Demo numbers come from the deterministic engine run on assumptions Gemini 3.6 Flash drafted from the brief, recorded 16 Dec 2026. The engine's golden tests use the separate hand-built fixtures in `data/fixtures/`.)
 
 ## How a run works (8 steps, 3 human checkpoints)
 `Brief → ★ Blind call → Draft assumptions → ★ Ledger 🔒 → Reveal → Red team → ★ Your decision → Memo`
@@ -43,6 +45,11 @@ pnpm record     # record demo replays with a free model (needs GEMINI_API_KEY or
 pnpm eval       # prompt evals → docs/EVALS.md
 ```
 
+## Deploy (free: Vercel Hobby)
+1. Import the GitHub repo in Vercel, set **Root Directory = `apps/web`** (keep "Include files outside the root directory" on; the build reads `data/`, `prompts/` and `docs/`).
+2. Environment variables: `LANDED_MODE=demo` (the public URL judges use) · optional for live mode: `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.6-flash`, `LANDED_LLM_TIMEOUT_MS=100000`, `LANDED_DAILY_CAP=300` · links on `/judge`: `NEXT_PUBLIC_REPO_URL`, `NEXT_PUBLIC_VIDEO_URL`.
+3. Deploy, then open `<url>` and `<url>/judge` in an incognito window and run one sample brand to the memo.
+
 ## Reliability report
 | Layer | What | Status |
 |---|---|---|
@@ -51,7 +58,7 @@ pnpm eval       # prompt evals → docs/EVALS.md
 | Web | Flow guards, "API never writes the decision", fixture → golden round-trip, pipeline chaos (429 failover, repair, all-down → form), verifier vs the committed pack, grounding, rate limit | ✅ 39 |
 | E2E (Playwright, demo) | Per brand: full run to memo + 4 downloads; **no engine number visible before the blind call**; locked rows block Continue; no default verdict; audit log proves order. Plus skip path, guided-form fallback, `/judge` | ✅ 6 |
 | CI | install → check → **no-Claude-at-runtime grep** → no-confidential-data grep → build → e2e | `.github/workflows/ci.yml` |
-| Prompt evals | Schema-valid %, repairs %, fallbacks, validator hits per provider | MEASURED (see docs/EVALS.md) |
+| Prompt evals | Recording run on Gemini 3.6 Flash: 9/9 steps schema-valid first try, 0 repairs, ≈ 6,950 tokens/run, 6/6 model citations verified, 1 real ungrounded claim deleted. N=5 repeats pending the free daily quota | ✅ / ⏳ [docs/EVALS.md](docs/EVALS.md) |
 | Benchmark pack | 6 of 10 sources verified by `scripts/snapshot-source.mjs` (never by hand); 4 stay unverified | ✅ `pnpm verify:sources` |
 
 ## AI disclosure (summary)

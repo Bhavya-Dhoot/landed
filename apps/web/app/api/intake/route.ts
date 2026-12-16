@@ -5,6 +5,7 @@ import { runIntake } from "@/lib/server/pipeline";
 import { clientIp, liveLimiter } from "@/lib/server/ratelimit";
 
 export const runtime = "nodejs";
+export const maxDuration = 300; // seconds; one LLM step can retry and fail over
 const Body = z.object({ brief: z.string().min(20).max(4000), bomCsv: z.string().max(20000).optional(), fixtureId: z.string().optional() });
 
 export async function POST(req: Request) {

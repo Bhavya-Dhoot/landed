@@ -1,0 +1,20 @@
+{
+  "key": "5a8a546e8206c8743580b341232c2b32",
+  "step": "redteam",
+  "fixtureId": "kombu-fr",
+  "text": "{\"claims\":[{\"title\":\"Massive inventory write-offs due to short sellable window\",\"narrative\":\"The initial order covers 140 days of sales, but you only have a 48 day sellable window before shelf-life cut-offs. This puts 7640 units at risk of expiring before reaching customers.\",\"cellRefs\":[\"moq.daysOfCover\",\"moq.sellableWindowDays\",\"moq.unitsAtRiskOfExpiry\"],\"severity\":\"high\",\"question\":\"How will you adjust production batch sizes or shelf-life terms to prevent inventory write-offs?\"},{\"title\":\"D2C channel loses money on every single order\",\"narrative\":\"On your own website, net realisation is -2% of the consumer price. Each unit sold results in a CM2 of -1.9007, requiring a break-even consumer price of 6.43.\",\"cellRefs\":[\"ch.d2c.netRealisationPctOfConsumerPrice\",\"ch.d2c.cm2\",\"ch.d2c.breakEvenConsumerPrice\"],\"severity\":\"high\",\"question\":\"What pricing or fulfillment changes are required before driving traffic to the website?\"},{\"title\":\"Retail sales fail to cover unit costs and marketing\",\"narrative\":\"In Épiceries Fines, only 38% of the consumer price reaches the brand. After freight, fulfillment, and ad spend, CM2 is -0.042 per unit against a break-even consumer price of 3.3.\",\"cellRefs\":[\"ch.retail.netRealisationPctOfConsumerPrice\",\"ch.retail.cm2\",\"ch.retail.breakEvenConsumerPrice\"],\"severity\":\"medium\",\"question\":\"How will you negotiate retailer margins or increase retail prices to achieve positive unit margins?\"},{\"title\":\"Working capital drawdown peaks early\",\"narrative\":\"To support an initial production run of 12000 units, peak cash required hits 13887.96 at week 9.\",\"cellRefs\":[\"moq.units\",\"wc.peakCashRequired\",\"wc.peakCashWeek\"],\"severity\":\"medium\",\"question\":\"What financing plan is in place to cover the cash deficit before revenue starts flowing?\"},{\"title\":\"Competitors will outspend you at launch\",\"narrative\":\"Established brands in this category typically spend 3.7 times more on launch ads than a first-time founder, so your visibility budget will be drowned out and the cash you need keeps rising.\",\"cellRefs\":[\"wc.peakCashRequired\"],\"severity\":\"medium\",\"question\":\"What would you do if launch visibility costs far more than you planned?\"}]}",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "recordedAt": "2026-12-16T20:58:14.319Z",
+  "inputTokens": 1414,
+  "outputTokens": 456,
+  "latencyMs": 39718,
+  "injected": [
+    {
+      "kind": "ungrounded_claim",
+      "target": "Competitors will outspend you at launch",
+      "note": "Injected test case: contains a number that no engine cell backs."
+    }
+  ],
+  "repairs": 0
+}

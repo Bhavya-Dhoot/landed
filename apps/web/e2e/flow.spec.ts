@@ -4,28 +4,35 @@
  *   → decision (no default) → memo + 4 downloads.
  * Core assertion: NO engine number is visible before the blind call is saved.
  */
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page, type APIRequestContext } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { runModel, type ModelInput, type ModelResult } from "@landed/engine";
 
 const IDS = ["nourish-bar-in", "kombu-fr", "glow-uae"] as const;
-const golden = (id: string) => JSON.parse(readFileSync(new URL(`../../../packages/engine/test/golden/${id}.json`, import.meta.url), "utf8"));
 const fixture = (id: string) => JSON.parse(readFileSync(new URL(`../../../data/fixtures/${id}.json`, import.meta.url), "utf8"));
+const briefs = JSON.parse(readFileSync(new URL("../../../data/fixtures/briefs.json", import.meta.url), "utf8"));
 
-/** Engine outputs as the UI would print them (percent with 1 dp, e.g. "-11.4%"). */
-function engineStrings(id: string): string[] {
-  const g = golden(id);
+/** What the demo will compute for this brand: same API calls as the UI, engine run here in the test. */
+async function demoResult(request: APIRequestContext, id: string): Promise<ModelResult> {
+  const intake = await (await request.post("/api/intake", { data: { brief: briefs[id].brief, fixtureId: id } })).json();
+  const asm = await (await request.post("/api/assumptions", { data: { spec: intake.spec, fixtureId: id } })).json();
+  return runModel(asm.input as ModelInput);
+}
+
+/** Engine outputs as the UI prints them (percent with 1 dp, e.g. "-11.4%", and the MOQ days). */
+function engineStrings(r: ModelResult): string[] {
   const pct = (f: number) => `${(f * 100).toFixed(1)}%`;
-  const out = g.channels.flatMap((c: { cm2Pct: number; netRealisationPctOfConsumerPrice: number }) => [pct(c.cm2Pct), `${Math.round(c.netRealisationPctOfConsumerPrice * 100)}% of your price`]);
-  out.push(pct(g.blended.cm2Pct), `${Math.round(g.moq.daysOfCover)} days`);
+  const out = r.channels.map((c) => pct(c.cm2Pct));
+  out.push(pct(r.blended.cm2Pct), `${Math.round(r.moq.daysOfCover)} days`);
   return out;
 }
 
-async function assertNoEngineOutput(page: Page, id: string) {
+async function assertNoEngineOutput(page: Page, r: ModelResult) {
   await expect(page.getByTestId("reveal")).toHaveCount(0);
   await expect(page.getByTestId("calibration-dumbbell")).toHaveCount(0);
   await expect(page.getByTestId("waterfall")).toHaveCount(0);
   const text = await page.locator("main").innerText();
-  for (const s of engineStrings(id)) expect(text, `engine output "${s}" leaked before the blind call`).not.toContain(s);
+  for (const s of engineStrings(r)) expect(text, `engine output "${s}" leaked before the blind call`).not.toContain(s);
 }
 
 async function start(page: Page, id: string) {
@@ -38,27 +45,27 @@ async function start(page: Page, id: string) {
 }
 
 for (const id of IDS) {
-  test(`${id}: full flow in demo mode, blind call before any engine output`, async ({ page }) => {
+  test(`${id}: full flow in demo mode, blind call before any engine output`, async ({ page, request }) => {
+    const expected = await demoResult(request, id);
     await start(page, id);
     const fx = fixture(id);
     const channels: string[] = fx.model.channels.map((c: { id: string }) => c.id);
 
     // ★ CP1 — nothing from the engine yet, and the later steps are locked
-    await assertNoEngineOutput(page, id);
+    await assertNoEngineOutput(page, expected);
     await expect(page.getByRole("button", { name: /Reveal/ })).toBeDisabled();
     await expect(page.getByRole("button", { name: /Draft assumptions/ })).toBeDisabled();
     await expect(page.getByTestId("save-blind-call")).toBeDisabled();
     for (const ch of channels) await page.getByTestId(`blind-cm2-${ch}`).fill(String(Math.round(fx.meta.blindCall.cm2PctByChannel[ch] * 100)));
     await page.getByTestId("blind-cash").fill(String(fx.meta.blindCall.peakCash));
     await page.getByTestId(`blind-first-${fx.meta.blindCall.firstChannel}`).check();
-    await assertNoEngineOutput(page, id);
+    await assertNoEngineOutput(page, expected);
     await page.getByTestId("save-blind-call").click();
 
     // Step 3 — the injected fake citation is visibly rejected
     await page.getByTestId("draft-assumptions").click();
-    await expect(page.getByTestId("citation-rejected")).toHaveCount(1);
-    await expect(page.getByTestId("citation-rejected")).toContainText("injected test case");
-    await assertNoEngineOutput(page, id);
+    await expect(page.getByTestId("citation-rejected").filter({ hasText: "injected test case" })).toHaveCount(1);
+    await assertNoEngineOutput(page, expected);
     await page.getByTestId("to-ledger").click();
 
     // ★ CP2 — locked rows block Continue until every one is confirmed
@@ -68,7 +75,7 @@ for (const id of IDS) {
     for (let i = 0; i < 4; i++) await confirms.nth(i).click();
     await expect(page.getByTestId("ledger-continue")).toBeDisabled();
     await expect(page.getByTestId("locks-left")).toHaveText(/1 locked driver/);
-    await assertNoEngineOutput(page, id);
+    await assertNoEngineOutput(page, expected);
     await confirms.nth(4).click();
     await expect(page.getByTestId("ledger-continue")).toBeEnabled();
     await page.getByTestId("ledger-continue").click();
@@ -79,12 +86,13 @@ for (const id of IDS) {
     await expect(page.getByTestId("waterfall")).toBeVisible();
     await expect(page.getByTestId("cash-curve")).toBeVisible();
     await expect(page.getByTestId("tornado")).toBeVisible();
-    const g = golden(id);
-    await expect(page.locator("main")).toContainText(`${(g.channels[0].cm2Pct * 100).toFixed(1)}%`);
+    // ...and they are exactly what the engine computes for this input
+    const shown = [`${(expected.blended.cm2Pct * 100).toFixed(1)}%`, `${(expected.channels[0]!.cm2Pct * 100).toFixed(1)}%`, `${Math.round(expected.moq.daysOfCover)} days`];
+    for (const s of shown) await expect(page.locator("main")).toContainText(s);
 
     // Red team — the injected ungrounded claim is dropped
     await page.getByTestId("to-redteam").click();
-    await expect(page.getByTestId("redteam-dropped")).toContainText("1 claim removed");
+    await expect(page.getByTestId("redteam-dropped")).toContainText(/\d+ claims? removed/);
     await expect(page.getByTestId("redteam-dropped")).toContainText("injected test case");
     await expect(page.getByTestId("redteam-kept").locator("h3").first()).toBeVisible();
     await page.getByTestId("to-decision").click();

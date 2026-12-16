@@ -1,0 +1,13 @@
+{
+  "key": "0351f7cf32a4d1fc060cedd20b5bc259",
+  "step": "intake",
+  "fixtureId": "nourish-bar-in",
+  "text": "{\"productName\":\"Nourish Bar\",\"category\":\"food\",\"packLabel\":\"40 g bar\",\"currency\":\"INR\",\"region\":\"IN\",\"statedConsumerPrice\":60,\"statedMoqUnits\":10000,\"statedShelfLifeDays\":150,\"channels\":[{\"id\":\"blinkit\",\"name\":\"Blinkit\",\"kind\":\"quick_commerce\"},{\"id\":\"amazon\",\"name\":\"Amazon.in\",\"kind\":\"marketplace\"},{\"id\":\"d2c\",\"name\":\"D2C Website\",\"kind\":\"d2c\"}],\"missing\":[\"What margin or commission does the distributor take for Blinkit?\",\"What are Amazon's referral and fulfillment fees?\",\"Is there a co-packer labor or conversion fee beyond the ingredient and packaging costs?\"]}",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "recordedAt": "2026-12-16T20:58:14.319Z",
+  "inputTokens": 584,
+  "outputTokens": 260,
+  "latencyMs": 26972,
+  "repairs": 0
+}

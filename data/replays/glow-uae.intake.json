@@ -1,0 +1,13 @@
+{
+  "key": "5414795b9533559dd4074b0db272669e",
+  "step": "intake",
+  "fixtureId": "glow-uae",
+  "text": "{\"productName\":\"Glow\",\"category\":\"personal_care\",\"packLabel\":\"30 ml bottle\",\"currency\":\"AED\",\"region\":\"AE\",\"statedConsumerPrice\":129,\"statedMoqUnits\":3000,\"statedShelfLifeDays\":720,\"channels\":[{\"id\":\"noon\",\"name\":\"Noon\",\"kind\":\"marketplace\"},{\"id\":\"d2c\",\"name\":\"Shopify D2C\",\"kind\":\"d2c\"}],\"missing\":[\"What does the lab charge per bottle for the filling and assembly service?\",\"What are your estimated shipping and fulfillment costs per order for D2C?\",\"What commission percentage does Noon take on sales?\"]}",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "recordedAt": "2026-12-16T20:50:44.482Z",
+  "inputTokens": 528,
+  "outputTokens": 135,
+  "latencyMs": 35047,
+  "repairs": 0
+}

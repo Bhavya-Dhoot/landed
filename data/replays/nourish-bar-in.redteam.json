@@ -1,0 +1,20 @@
+{
+  "key": "55c158c75b87afa5c6b561104a3d497a",
+  "step": "redteam",
+  "fixtureId": "nourish-bar-in",
+  "text": "{\"claims\":[{\"title\":\"Inventory shelf-life breach will force unsellable inventory write-offs\",\"narrative\":\"Producing an MOQ of 10000 units leaves 700 units at risk of expiry because the sellable window is only 60 days. Stock sitting past this window cannot be accepted by quick commerce partners, leading to immediate inventory losses.\",\"cellRefs\":[\"moq.units\",\"moq.unitsAtRiskOfExpiry\",\"moq.sellableWindowDays\"],\"severity\":\"high\",\"question\":\"How do you plan to clear the 700 units at risk before reaching the sellable window cut-off of 60 days?\"},{\"title\":\"D2C Website unit economics lose money on every order\",\"narrative\":\"At a consumer price of 54, D2C generates a negative CM2 of -41.9118 per unit. Fulfillment, shipping, and ad costs erase all margin. To break even on CM2, consumer price would need to reach 131.54.\",\"cellRefs\":[\"ch.d2c.consumerPrice\",\"ch.d2c.cm2\",\"ch.d2c.breakEvenConsumerPrice\"],\"severity\":\"high\",\"question\":\"What would you need to believe about repeat orders when D2C loses -41.9118 per unit on CM2?\"},{\"title\":\"Amazon channel fees wipe out margins completely\",\"narrative\":\"At a consumer price of 51, Amazon yields a CM2 of -15.8899 per unit after platform commissions, fulfillment, and ads. Reaching breakeven requires a consumer price of 90.2.\",\"cellRefs\":[\"ch.amazon.consumerPrice\",\"ch.amazon.cm2\",\"ch.amazon.breakEvenConsumerPrice\"],\"severity\":\"high\",\"question\":\"How will you adjust pricing when Amazon break-even consumer price is 90.2?\"},{\"title\":\"Working capital requirements create cash flow vulnerability\",\"narrative\":\"Funding the first production run requires 230000 in upfront PO cost, pushing peak cash required to 283493.1 due to a cash conversion cycle of 48.67 days.\",\"cellRefs\":[\"wc.firstPoCost\",\"wc.peakCashRequired\",\"wc.cashConversionCycleDays\"],\"severity\":\"medium\",\"question\":\"How will you fund operations if collections stretch beyond the 48.67 days cash conversion cycle?\"},{\"title\":\"Competitors will outspend you at launch\",\"narrative\":\"Established brands in this category typically spend 3.7 times more on launch ads than a first-time founder, so your visibility budget will be drowned out and the cash you need keeps rising.\",\"cellRefs\":[\"wc.peakCashRequired\"],\"severity\":\"medium\",\"question\":\"What would you do if launch visibility costs far more than you planned?\"}]}",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "recordedAt": "2026-12-16T20:58:14.319Z",
+  "inputTokens": 1751,
+  "outputTokens": 511,
+  "latencyMs": 103360,
+  "injected": [
+    {
+      "kind": "ungrounded_claim",
+      "target": "Competitors will outspend you at launch",
+      "note": "Injected test case: contains a number that no engine cell backs."
+    }
+  ],
+  "repairs": 0
+}

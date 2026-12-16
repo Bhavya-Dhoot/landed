@@ -192,7 +192,7 @@ export async function runAssumptions(
 
 const RECOMMEND_RE = /\b(you should|we recommend|i recommend|you must|launch on .* first)\b/i;
 
-export async function runRedteam(deps: PipelineDeps, body: { input: ModelInput; fixtureId?: string }): Promise<RedTeamResponse> {
+export async function runRedteam(deps: PipelineDeps, body: { input: ModelInput; fixtureId?: string; edited?: boolean }): Promise<RedTeamResponse> {
   const t0 = Date.now();
   const trace = newTrace("redteam", deps.mode);
   const input = body.input;
@@ -237,7 +237,7 @@ export async function runRedteam(deps: PipelineDeps, body: { input: ModelInput; 
   const lint = kept
     .filter((c) => RECOMMEND_RE.test(`${c.narrative} ${c.question}`))
     .map((c) => `"${c.title}" reads like a recommendation; the founder decides, not the agent.`);
-  if (fixture && out.servedBy === "replay" && JSON.stringify(result.cells) !== JSON.stringify(runModel(fixture.model).cells))
+  if (fixture && out.servedBy === "replay" && body.edited)
     out.notes.push("Claims were recorded against the unedited sample brand; any whose numbers no longer match your edited model are dropped.");
   const droppedOut: DroppedClaim[] = dropped.map((d) => ({ ...d, injected: injectedTitles.has(d.claim.title) }));
   return { kept, dropped: droppedOut, lint, trace: out };
