@@ -25,5 +25,5 @@ TypeScript monorepo: `packages/engine` (pure, deterministic, golden-tested), `pa
 ## Challenges · Accomplishments · What we learned · What's next
 (Next: velocity ramp, multi-SKU, input-tax-credit timing, second-PO reorder simulation, live regional fee packs.)
 
-**Try it:** <public URL> (demo mode, no key) · **Judge control room:** <public URL>/judge · **Repo:** https://github.com/Bhavya-Dhoot/landed · **Video:** <youtube>
+**Try it:** https://landed-omega-six.vercel.app (demo mode, no key) · **Judge control room:** https://landed-omega-six.vercel.app/judge · **Repo:** https://github.com/Bhavya-Dhoot/landed · **Video:** <youtube>
 **Built with:** typescript, next.js, zod, recharts, zustand, tailwind, gemini-api, openrouter, groq, ollama, vitest, playwright, vercel

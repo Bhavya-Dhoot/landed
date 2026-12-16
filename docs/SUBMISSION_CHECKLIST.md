@@ -7,7 +7,7 @@ Deadline: **Fri 18 Dec 2026, 17:00 CET** (target: submit by 15:00 CET). ✅ done
 |---|---|---|
 | English Devpost page | 🧑 | Paste from `docs/DEVPOST_SUBMISSION.md`; fill Inspiration in your own words |
 | Demo video ≤ 3:00 showing a full run with the checkpoints | 🧑 | Script and verified numbers in `docs/VIDEO_SCRIPT.md`. A 30-second teaser is ready: `brag-output/brag.mp4` (not a substitute for the full-run video) |
-| Free way for judges to test (public URL, demo mode, no key) | 🧑 | Deploy steps in README → "Deploy". Set `LANDED_MODE=demo` |
+| Free way for judges to test (public URL, demo mode, no key) | ✅ | https://landed-omega-six.vercel.app (Vercel, demo mode); e2e suite passes against it |
 | Public repo | ✅ | https://github.com/Bhavya-Dhoot/landed |
 | Architecture diagram | ✅ | `docs/architecture.png` (also served at `/architecture.png`) |
 | AI Disclosure (incl. Claude Code / Max as build-time) | ✅ / 🧑 | `docs/AI_DISCLOSURE.md`: runtime models, plan, measured calls/tokens done; add any other tool the team used |
@@ -19,7 +19,7 @@ Deadline: **Fri 18 Dec 2026, 17:00 CET** (target: submit by 15:00 CET). ✅ done
 ## Acceptance criteria (PRD §17)
 | Criterion | Status | Evidence |
 |---|---|---|
-| Public URL works in incognito with no key; all 3 brands run to the memo | ✅ locally / 🧑 after deploy | Playwright e2e runs all 3 brands to the memo in demo mode on the production build |
+| Public URL works in incognito with no key; all 3 brands run to the memo | ✅ | `E2E_BASE_URL=https://landed-omega-six.vercel.app pnpm e2e`: 6/6 pass on the live deployment |
 | No engine number visible before the blind call | ✅ | e2e asserts the demo's own engine numbers are absent until the blind call is saved; also a render guard and unit tests |
 | ≥ 1 citation rejection and ≥ 1 dropped red-team claim visible in the demo | ✅ | Injected (labelled) cases on every brand; on Glow Serum the validator also deletes a real Gemini claim |
 | `pnpm check` green; CI green; no-Claude guard passes | ✅ locally / ⏳ CI | CI runs on the first push to GitHub |
@@ -35,7 +35,7 @@ Deadline: **Fri 18 Dec 2026, 17:00 CET** (target: submit by 15:00 CET). ✅ done
 - [x] `grep -RniE "health factory" data apps` → nothing
 - [x] No Anthropic/Claude identifiers in `apps/` or `packages/` source
 - [ ] CI green on GitHub (first push)
-- [ ] Incognito: public URL → all 3 brands → memo; then `/judge`
+- [x] Public URL → all 3 brands → memo, and `/judge` (Playwright against the live deployment, no login)
 - [ ] Video ≤ 3:00 shows CP1, CP2, CP3
 - [ ] Teammates registered; ≥ 2 h buffer before 17:00 CET
 

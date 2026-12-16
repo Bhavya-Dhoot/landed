@@ -9,7 +9,7 @@ Entry for the *AI Agents for Founders Challenge, HETIC 2026*.
 | | |
 |---|---|
 | **Repo** | https://github.com/Bhavya-Dhoot/landed |
-| **Try it (no key, demo mode)** | `<public URL>` · judge control room: `<public URL>/judge` |
+| **Try it (no key, demo mode)** | https://landed-omega-six.vercel.app · judge control room: https://landed-omega-six.vercel.app/judge |
 | **Video (≤ 3 min)** | `<youtube link>` · 30-second teaser: [brag-output/brag.mp4](brag-output/brag.mp4) |
 | **Architecture** | [docs/architecture.png](docs/architecture.png) |
 | **Docs** | [AI Disclosure](docs/AI_DISCLOSURE.md) · [Time-Saved Report](docs/TIME_SAVED_REPORT.md) · [Human Judgment](docs/HUMAN_JUDGMENT.md) · [Responsible AI](docs/RESPONSIBLE_AI.md) · [Evals](docs/EVALS.md) · [Engine](docs/ENGINE.md) |
