@@ -48,6 +48,7 @@ _(Fill from `docs/TIME_SAVED_REPORT.md` once measured: n, median manual vs LANDE
 | Demo mode | Recorded Gemini 3.6 Flash responses | — | Judges test with no key | 0 |
 | Arithmetic | None — deterministic TypeScript | — | Every number | 0 |
 | Build time only | Claude Code (Anthropic), Claude Max subscription | Paid, build-time | Writing code, tests and docs; never called by the app (CI guard) | 0 at runtime |
+| Build time only | Claude on claude.ai (Anthropic), Claude Max subscription | Paid, build-time | Hackathon research and idea selection | 0 at runtime |
 
 Measured per run: 3 LLM calls, 0 repairs, ≈ 6,950 tokens (5,861–8,656). Full statement: `docs/AI_DISCLOSURE.md`.
 
@@ -55,7 +56,7 @@ Measured per run: 3 LLM calls, 0 repairs, ≈ 6,950 tokens (5,861–8,656). Full
 Fictional data only; no accounts or database (the run stays in the browser); emails and phone numbers stripped before any model call; users warned not to paste confidential numbers on free tiers. No model arithmetic; every cited number is verified against a stored source; ungrounded claims are deleted visibly. Known limits: one SKU, constant velocity (the founder's assumption, not a forecast), benchmarks cover India / France-EU / UAE, live mode on Gemini 3.6 Flash takes 2–4 minutes of model time. Not financial, tax or legal advice. Details: `docs/RESPONSIBLE_AI.md`.
 
 ## Challenges we ran into
-- Free models guess field names unless the prompt shows the exact JSON shape — adding the shapes took the recording run to 9/9 valid on the first try.
+- The kit's prompts named the schemas but never showed the model the JSON shape, so a free model would have to guess field names. We added the exact shape to every prompt; the recording run then came back 9/9 schema-valid on the first try.
 - A thinking model blew through the 45 s per-call timeout on the long assumptions step; the timeout is now configurable.
 - Gemini cited real sources on its own — and the validator still caught one claim with a number no engine cell backs. Building the validators first paid off.
 
