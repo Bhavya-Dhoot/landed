@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Archivo, JetBrains_Mono, Patrick_Hand } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const archivo = Archivo({ subsets: ["latin"], weight: ["400", "500", "700", "800"], variable: "--font-archivo" });
-const patrick = Patrick_Hand({ subsets: ["latin"], weight: "400", variable: "--font-patrick" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-jetbrains" });
+// Self-hosted (SIL OFL 1.1, latin subset) so builds never depend on fetching Google Fonts.
+const archivo = localFont({ src: "./fonts/Archivo.woff2", weight: "400 800", variable: "--font-archivo", display: "swap" });
+const patrick = localFont({ src: "./fonts/PatrickHand.woff2", weight: "400", variable: "--font-patrick", display: "swap" });
+const jetbrains = localFont({ src: "./fonts/JetBrainsMono.woff2", weight: "400 700", variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   title: "LANDED — see where your cash lands before you sign the MOQ",

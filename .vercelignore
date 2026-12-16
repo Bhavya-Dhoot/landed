@@ -1,0 +1,13 @@
+# Never upload secrets or local-only bulk to Vercel
+.env*
+!.env.example
+brag-output/
+**/node_modules
+**/.next
+apps/web/lib/generated
+apps/web/public/architecture.png
+test-results
+playwright-report
+coverage
+.claude
+*.tsbuildinfo
