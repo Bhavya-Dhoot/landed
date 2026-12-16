@@ -4,7 +4,7 @@
 **Elevator pitch (≤ 200 chars):** Before you sign the co-packer's MOQ, see where your cash really lands. Deterministic maths, verified sources, free models — and the founder makes every call.
 
 **Try it (no key):** https://landed-omega-six.vercel.app · **Judge control room:** https://landed-omega-six.vercel.app/judge
-**Repo:** https://github.com/Bhavya-Dhoot/landed · **Video:** <YouTube/Vimeo link, ≤ 3:00, full run incl. checkpoints>
+**Repo:** https://github.com/Bhavya-Dhoot/landed · **Video:** https://youtu.be/GfDH-n5J9Hg (2:56, full run incl. all three checkpoints)
 **Built with:** typescript, next.js, react, tailwindcss, zustand, zod, recharts, gemini-api, openrouter, groq, ollama, vitest, playwright, vercel, github-actions
 
 ---
@@ -38,7 +38,8 @@ In the recorded demo of the fictional Nourish Bar (₹60 MRP, 10,000-bar MOQ): o
 Three checkpoints the agent cannot skip or fill: a timestamped blind call before any number, five locked drivers the founder must own (edits need a reason), and a decision written only by the founder. The reveal shows a calibration score (0–100) so the founder learns how far their intuition was off; the red team asks questions instead of giving advice. Autonomy ladder: inform → suggest (agent) → confirm → decide (founder only) → act externally (nobody: LANDED has no tool that emails, orders or pays). Details: `docs/HUMAN_JUDGMENT.md`.
 
 ## Time saved
-_(Fill from `docs/TIME_SAVED_REPORT.md` once measured: n, median manual vs LANDED, range, limitations.)_
+**Measured so far (machine side):** for the 3-channel Nourish Bar brief, a correct first-PO model needs 49 inputs and 110 output numbers, including a 240-day daily cash simulation and a 28-run sensitivity analysis: each one a formula a founder would write and check by hand in a spreadsheet. LANDED's engine computes all of it in 0.04 ms (sensitivity ≈ 2 ms); live AI model time is 1.8–4.0 min per run (0 in demo mode); a complete scripted run from brief to exported memo took 2 min 30 s on the in-app timer (a demo operator, not a founder deciding).
+**Not measured yet:** founder timings, manual spreadsheet vs LANDED (n = 0). We state no time-saving figure until they are measured. Full report: [docs/TIME_SAVED_REPORT.md](https://github.com/Bhavya-Dhoot/landed/blob/main/docs/TIME_SAVED_REPORT.md).
 
 ## AI Disclosure
 | Where | Model | Plan | Role | Calls / run |

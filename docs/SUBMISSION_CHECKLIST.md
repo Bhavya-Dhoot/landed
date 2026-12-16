@@ -6,12 +6,12 @@ Deadline: **Fri 18 Dec 2026, 17:00 CET** (target: submit by 15:00 CET). ✅ done
 | Item | Status | Where / what's left |
 |---|---|---|
 | English Devpost page | 🧑 | Paste from `docs/DEVPOST_SUBMISSION.md`; fill Inspiration in your own words |
-| Demo video ≤ 3:00 showing a full run with the checkpoints | 🧑 | Script and verified numbers in `docs/VIDEO_SCRIPT.md`. A 30-second teaser is ready: `brag-output/brag.mp4` (not a substitute for the full-run video) |
+| Demo video ≤ 3:00 showing a full run with the checkpoints | ✅ | https://youtu.be/GfDH-n5J9Hg (2:56, unlisted; recorded on the live site). Teaser: `brag-output/brag.mp4` |
 | Free way for judges to test (public URL, demo mode, no key) | ✅ | https://landed-omega-six.vercel.app (Vercel, demo mode); e2e suite passes against it |
 | Public repo | ✅ | https://github.com/Bhavya-Dhoot/landed |
 | Architecture diagram | ✅ | `docs/architecture.png` (also served at `/architecture.png`) |
 | AI Disclosure (incl. Claude Code / Max as build-time) | ✅ / 🧑 | `docs/AI_DISCLOSURE.md`: runtime models, plan, measured calls/tokens done; add any other tool the team used |
-| Time-Saved Report | 🧑 | `docs/TIME_SAVED_REPORT.md`: run 3–5 user tests per `docs/USER_TEST_PROTOCOL.md`; the in-app timer records LANDED time |
+| Time-Saved Report | ✅ / 🧑 | `docs/TIME_SAVED_REPORT.md`: machine side measured; founder timings (n = 0) still to run per `docs/USER_TEST_PROTOCOL.md` |
 | Human Judgment section | ✅ / 🧑 | `docs/HUMAN_JUDGMENT.md`: design + enforcement done; add user-test evidence |
 | Responsible AI section | ✅ | `docs/RESPONSIBLE_AI.md` |
 | Ready for a live demo | ✅ | `pnpm dev`, or the public URL; `/judge` for the "try to break it" buttons |
