@@ -22,7 +22,7 @@ Deadline: **Fri 18 Dec 2026, 17:00 CET** (target: submit by 15:00 CET). ✅ done
 | Public URL works in incognito with no key; all 3 brands run to the memo | ✅ | `E2E_BASE_URL=https://landed-omega-six.vercel.app pnpm e2e`: 6/6 pass on the live deployment |
 | No engine number visible before the blind call | ✅ | e2e asserts the demo's own engine numbers are absent until the blind call is saved; also a render guard and unit tests |
 | ≥ 1 citation rejection and ≥ 1 dropped red-team claim visible in the demo | ✅ | Injected (labelled) cases on every brand; on Glow Serum the validator also deletes a real Gemini claim |
-| `pnpm check` green; CI green; no-Claude guard passes | ✅ locally / ⏳ CI | CI runs on the first push to GitHub |
+| `pnpm check` green; CI green; no-Claude guard passes | ✅ | GitHub Actions green: check, both guards, build, e2e |
 | Memo has verbatim decision, calibration, grounded risks, provenance counts | ✅ | e2e checks the memo and the 4 downloads |
 | AI Disclosure: every model, provider, role, plan, measured calls/tokens, Claude Code as build-time | ✅ | `docs/AI_DISCLOSURE.md` |
 | Time-Saved Report with raw table, n, median, limitations | 🧑 | Needs user tests |
@@ -34,7 +34,7 @@ Deadline: **Fri 18 Dec 2026, 17:00 CET** (target: submit by 15:00 CET). ✅ done
 - [x] `pnpm check && pnpm e2e` green locally (18 + 9 + 39 unit tests, 6 e2e)
 - [x] `grep -RniE "health factory" data apps` → nothing
 - [x] No Anthropic/Claude identifiers in `apps/` or `packages/` source
-- [ ] CI green on GitHub (first push)
+- [x] CI green on GitHub (https://github.com/Bhavya-Dhoot/landed/actions)
 - [x] Public URL → all 3 brands → memo, and `/judge` (Playwright against the live deployment, no login)
 - [ ] Video ≤ 3:00 shows CP1, CP2, CP3
 - [ ] Teammates registered; ≥ 2 h buffer before 17:00 CET
