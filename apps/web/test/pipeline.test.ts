@@ -13,10 +13,13 @@ import { canonicalJson, fill, renderPrompt, stripPii } from "@/lib/server/templa
 import { replayKey, stepPayload } from "@/lib/server/replay";
 import { createLimiter } from "@/lib/server/ratelimit";
 import promptsJson from "@/lib/generated/prompts.json";
+import serverData from "@/lib/generated/server-data.json";
+import type { BenchmarkEntry } from "@landed/agent-core";
 import { FAKE_SOURCE_ID } from "@/lib/inject";
 
 const fx = FIXTURES[0]!; // nourish-bar-in
 const prompts = promptsJson as Record<string, string>;
+const SD = serverData as unknown as { pack: { entries: BenchmarkEntry[] }; snapshots: Record<string, string> };
 
 function mock(name: string, script: (req: LlmRequest, n: number) => string | Error): LlmProvider & { calls: number } {
   const p = {
@@ -114,8 +117,11 @@ describe("intake", () => {
 });
 
 describe("assumptions", () => {
-  it("fixture fallback injects one fake citation and the verifier rejects it", async () => {
-    const r = await runAssumptions(deps([replayProvider({})], { mode: "demo" }), { spec: specFromFixture(fx), fixtureId: fx.id });
+  it("fixture fallback: the real citation is verified and the injected fake one is rejected", async () => {
+    const r = await runAssumptions(deps([replayProvider({})], { mode: "demo", pack: SD.pack.entries, snapshots: SD.snapshots }), { spec: specFromFixture(fx), fixtureId: fx.id });
+    const ok = r.citationVerdicts.filter((v) => v.accepted);
+    expect(ok.map((v) => v.sourceId)).toEqual(["in.blinkit.listing_fee"]);
+    expect(r.input.channels[0]!.listingFeeFixed.provenance).toBe("benchmark_cited");
     const rej = r.citationVerdicts.filter((v) => !v.accepted);
     expect(rej).toHaveLength(1);
     expect(rej[0]!.injected).toBe(true);
@@ -149,6 +155,24 @@ describe("assumptions", () => {
     );
     expect(lines.map((l) => l.path)).toEqual(["cogs.bomPerUnit"]);
     expect(notes).toHaveLength(1);
+  });
+});
+
+describe("citation verifier against the committed benchmark pack", () => {
+  it("accepts a verified source in range; rejects out-of-range, wrong path and tampered snapshots", async () => {
+    const { verifyCitations } = await import("@landed/agent-core");
+    const line = (path: string, value: number, sourceId: string) => ({ path, value, provenance: "benchmark_cited" as const, sourceId, confidence: 0.8, rationale: "cited" });
+    const read = (f: string) => SD.snapshots[f] ?? null;
+    const v = verifyCitations(
+      [line("product.taxRate", 0.05, "ae.vat.standard"), line("product.taxRate", 0.18, "ae.vat.standard"), line("cogs.bomPerUnit", 0.05, "ae.vat.standard")],
+      SD.pack.entries,
+      read,
+    ).verdicts;
+    expect(v.map((x) => x.accepted)).toEqual([true, false, false]);
+    expect(v[1]!.reason).toMatch(/outside cited range/);
+    expect(v[2]!.reason).toMatch(/does not apply/);
+    const tampered = verifyCitations([line("product.taxRate", 0.05, "ae.vat.standard")], SD.pack.entries, (f) => (read(f) ?? "") + " edited").verdicts[0]!;
+    expect(tampered.reason).toMatch(/hash mismatch/);
   });
 });
 

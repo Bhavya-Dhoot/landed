@@ -4,19 +4,26 @@
 **Tagline:** Before you sign the co-packer's MOQ, see where your cash lands. Then you decide.
 
 ## Inspiration
-(BD's story: production MRP/ops AI at a food brand + E-Cell founders signing MOQs priced on MRP. Two short paragraphs.)
+(BD, two short paragraphs in your own voice: running production MRP/ops systems at a food brand, and E-Cell founders signing MOQs priced on the MRP. Fictional numbers only.)
 
 ## What it does
-(8-step flow; three checkpoints; exports. Bullets.)
+- Paste a product brief (or load one of 3 fictional sample brands). The agent parses it into a spec.
+- **★ Checkpoint 1, blind call:** before seeing anything, the founder guesses CM2 % per channel, the cash they'll need and the first channel. Timestamped.
+- The agent drafts every cost and fee input with a label: founder input, cited benchmark or estimate. A citation that can't be verified word-for-word against a hash-locked source snapshot is rejected on screen.
+- **★ Checkpoint 2, ledger:** the five inputs that move the result most are locked until the founder confirms or edits them (with a reason). No "accept all".
+- A deterministic engine (no LLM) computes each channel's price waterfall, CM1/CM2, break-even price, MOQ days of stock vs shelf life, cash conversion cycle, a weekly cash curve, peak cash and a sensitivity tornado. The founder sees how far off their gut was.
+- A red team writes a pre-mortem; any claim whose numbers don't match an engine cell is deleted.
+- **★ Checkpoint 3, decision:** go / modify / no-go per channel with no default, in the founder's words. Exported as a one-page First PO Memo, a model CSV, an audit log and a run trace.
 
 ## How we built it
-(Deterministic TS engine + free-tier provider router + validators; Next.js; architecture.png; test counts.)
+TypeScript monorepo: `packages/engine` (pure, deterministic, golden-tested), `packages/agent-core` (free-tier router Gemini → OpenRouter → Groq → Ollama → replay, zod + one repair, citation verifier, grounding validator), `apps/web` (Next.js 15, Tailwind, Recharts, Zustand + a tested state machine). 66 unit tests + 6 Playwright e2e tests in CI, plus a no-Claude-at-runtime guard. Architecture: `docs/architecture.png`.
 
-## Human judgment by design → link docs/HUMAN_JUDGMENT.md
-## Time saved (measured) → table from docs/TIME_SAVED_REPORT.md
-## AI Disclosure → table from docs/AI_DISCLOSURE.md (include Claude Code / Max as build-time only)
+## Human judgment by design → docs/HUMAN_JUDGMENT.md
+## Time saved (measured) → table from docs/TIME_SAVED_REPORT.md (MEASURED)
+## AI Disclosure → docs/AI_DISCLOSURE.md (Claude Code / Max is build-time only)
 ## Responsible AI → docs/RESPONSIBLE_AI.md
 ## Challenges · Accomplishments · What we learned · What's next
+(Next: velocity ramp, multi-SKU, input-tax-credit timing, second-PO reorder simulation, live regional fee packs.)
 
-**Try it:** <public URL> (demo mode, no key) · **Repo:** <github> · **Video:** <youtube>
-**Built with:** typescript, next.js, zod, recharts, gemini-api, openrouter, groq, ollama, vitest, playwright, vercel
+**Try it:** <public URL> (demo mode, no key) · **Judge control room:** <public URL>/judge · **Repo:** <github> · **Video:** <youtube>
+**Built with:** typescript, next.js, zod, recharts, zustand, tailwind, gemini-api, openrouter, groq, ollama, vitest, playwright, vercel

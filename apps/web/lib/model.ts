@@ -204,7 +204,7 @@ export function linesFromModel(input: ModelInput, rationale = "From the sample b
       path,
       value: a.value,
       provenance: a.provenance,
-      confidence: a.confidence ?? (a.provenance === "founder_input" ? 1 : 0.4),
+      confidence: a.confidence ?? (a.provenance === "founder_input" ? 1 : a.provenance === "benchmark_cited" ? 0.8 : 0.4),
       rationale: a.provenance === "founder_input" ? "Stated in the founder's brief." : rationale,
     };
     if (a.sourceId) line.sourceId = a.sourceId;

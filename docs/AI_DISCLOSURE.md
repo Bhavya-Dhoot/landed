@@ -1,22 +1,28 @@
 # AI Disclosure Statement
 
-## Runtime (what the product uses when a founder runs it) — FREE ONLY
+## Runtime (what the product uses when a founder runs it): free only
 | Step | Model | Provider | Plan | Role | Calls / run | Tokens / run (measured) |
 |---|---|---|---|---|---|---|
-| Intake parser | MEASURED (e.g. Gemini Flash) | Google AI Studio | Free tier | Brief → structured spec | 1 (+≤1 repair) | MEASURED |
-| Assumption builder | same | same | Free tier | Proposes inputs with provenance | 1 (+≤1 repair) | MEASURED |
-| Red team | same | same | Free tier | Grounded pre-mortem prose | 1 (+≤1 repair) | MEASURED |
-| Fallbacks | OpenRouter `:free` model / Groq free / Ollama local (qwen3:14b) | — | Free | Same roles when primary fails | 0 normally | — |
-| Demo mode | Recorded responses from <model> on <date> | — | — | Judges test with no key | 0 | 0 |
+| Intake parser | Gemini Flash (`GEMINI_MODEL`, default `gemini-2.5-flash`) | Google AI Studio | Free tier | Brief → structured spec (numbers only if literally stated) | 1 (+≤1 repair) | MEASURED |
+| Assumption builder | same | same | Free tier | Proposes every engine input with provenance + confidence | 1 (+≤1 repair) | MEASURED |
+| Red team | same | same | Free tier | Grounded pre-mortem prose (no numbers of its own) | 1 (+≤1 repair) | MEASURED |
+| Fallbacks | OpenRouter `openai/gpt-oss-20b:free` → Groq free `openai/gpt-oss-20b` → Ollama local `qwen3:14b` | OpenRouter / Groq / local | Free / local | Same roles when the primary fails (429/5xx retried twice, then failover) | 0 normally | — |
+| Demo mode | Recorded responses from MEASURED (model) on MEASURED (date). **Until recordings exist, demo mode serves the fictional fixture data and rule-based red-team claims, labelled "fixture"/"rules" in the run trace — no model is involved.** | — | — | Judges test with no key | 0 | 0 |
 
-**Total per run:** 3 LLM calls (max 6 with repairs), ≈ MEASURED tokens. **All arithmetic is deterministic TypeScript — no model computes any number.**
+**Total per run:** 3 LLM calls (max 6 with repairs), ≈ MEASURED tokens (see `docs/EVALS.md` once `pnpm eval` has run).
+**All arithmetic is deterministic TypeScript (`packages/engine`) — no model computes any number shown to a user.**
+
+### Validators that sit between the models and the founder
+- **Citation verifier** — a "cited" input is accepted only if the source exists in `data/benchmarks/benchmark-pack.json`, was verified by `scripts/snapshot-source.mjs`, applies to that input, its stored snapshot still hashes to the recorded SHA-256, the quote is literally in the snapshot, and the value is in range. Otherwise it is downgraded to an estimate and shown as rejected.
+- **Grounding validator** — every red-team claim must reference engine cells and every number in it must match a referenced cell; otherwise the claim is deleted and the deletion is logged.
+- **Injected test cases** — each sample brand's demo run contains one deliberately fake citation and one deliberately ungrounded claim, labelled "⚑ injected test case", so judges can watch both validators fire.
 
 ## Build time (not used at runtime)
 | Tool | Plan | How we used it |
 |---|---|---|
-| Claude Code (Anthropic) | Claude Max subscription | Scaffolding, writing tests, refactors, docs drafting. Never called by the app; CI blocks Anthropic SDK imports. |
+| Claude Code (Anthropic) | Claude Max subscription | Scaffolding the web app, writing tests, prompts and docs drafts, refactors. Never called by the app; CI greps `apps/` and `packages/` for Anthropic/Claude identifiers and fails if any appear. |
 | Claude (claude.ai, research mode) | Claude Max subscription | Hackathon research and idea selection. |
-| MEASURED: any other tool | | |
+| MEASURED: any other tool used by the team | | |
 
 ## Data
-Fixtures are fictional. Free-tier prompts may be used by the provider to improve models outside the EEA/UK/CH — users are warned not to paste confidential data.
+Fixtures are fictional. Free-tier prompts may be used by providers to improve their models outside the EEA/UK/CH — the brief screen warns users not to paste confidential numbers, and emails/phone numbers are stripped before any call.

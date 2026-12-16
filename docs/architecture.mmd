@@ -1,18 +1,40 @@
+---
+config:
+  look: handDrawn
+  theme: base
+  themeVariables:
+    background: "#f0ede8"
+    primaryColor: "#fbfaf7"
+    primaryBorderColor: "#0a0a0a"
+    primaryTextColor: "#0a0a0a"
+    lineColor: "#0a0a0a"
+    secondaryColor: "#c8ff00"
+    tertiaryColor: "#f0ede8"
+    clusterBkg: "#ebe7df"
+    clusterBorder: "#0a0a0a"
+    fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "15px"
+---
 flowchart TD
-  A[Founder brief + optional BOM CSV] --> B[LLM 1 · Intake parser<br/>zod IntakeSpec · repair loop]
-  B --> CP1{{★ CP1 Blind call<br/>founder guesses CM2% & cash · timestamped}}
-  CP1 --> C[LLM 2 · Assumption builder<br/>provenance + confidence per input]
-  C --> V1[Citation verifier<br/>pack entry · snapshot SHA-256 · literal quote · range]
-  V1 --> CP2{{★ CP2 Assumption ledger<br/>top-5 drivers locked · edits need reasons}}
-  CP2 --> E[Deterministic engine · NO LLM<br/>waterfall · CM1/CM2 · MOQ vs shelf life · CCC · daily cash sim · tornado]
-  E --> R[Reveal + calibration gap]
-  R --> D[LLM 3 · Red team pre-mortem]
-  D --> V2[Grounding validator<br/>cell refs exist · every number matches a cell]
-  V2 --> CP3{{★ CP3 Founder decision<br/>go / modify / no-go + rationale · agent cannot write}}
-  CP3 --> O[Exports: First PO Memo · model CSV · audit log · run trace]
-  subgraph Providers[Free-tier provider router · retries + failover]
-    P1[Gemini free] --> P2[OpenRouter :free] --> P3[Groq free] --> P4[Ollama local] --> P5[Replay · demo mode]
+  A["Founder brief + optional BOM CSV<br/><i>PII stripped server-side</i>"] --> B["LLM 1 · Intake parser<br/>zod IntakeSpec · 1 repair · else guided form"]
+  B --> CP1{{"★ CP1 Blind call<br/>founder guesses CM2 % + cash · timestamped<br/>no engine output before this (state machine + e2e)"}}
+  CP1 --> C["LLM 2 · Assumption builder<br/>value + provenance + confidence per input<br/>else regional default template"]
+  C --> V1["Citation verifier<br/>pack entry · verified · path · snapshot SHA-256 · literal quote · range"]
+  V1 --> CP2{{"★ CP2 Assumption ledger<br/>top-5 drivers locked · confirm or edit with a reason · no accept-all"}}
+  CP2 --> E["Deterministic engine · NO LLM · @landed/engine<br/>waterfall · CM1/CM2 · MOQ vs shelf life · CCC · daily cash sim · tornado"]
+  E --> R["Reveal + calibration gap<br/>every number = cell ID + formula + provenance"]
+  R --> D["LLM 3 · Red-team pre-mortem<br/>engine re-run server-side"]
+  D --> V2["Grounding validator<br/>cell refs exist · every number matches a cell · else deleted"]
+  V2 --> CP3{{"★ CP3 Founder decision<br/>go / modify / no-go + rationale · no default · agent cannot write"}}
+  CP3 --> O["Exports: First PO Memo (MD/PDF) · model CSV · audit log · run trace"]
+  subgraph Providers["Free-tier provider router · retries 429/5xx with backoff · fails over"]
+    direction LR
+    P1["Gemini Flash free"] --> P2["OpenRouter :free"] --> P3["Groq free"] --> P4["Ollama local"] --> P5["Replay · demo mode"]
   end
   B -.-> Providers
   C -.-> Providers
   D -.-> Providers
+  classDef cp fill:#c8ff00,stroke:#0a0a0a,stroke-width:2px,color:#0a0a0a
+  classDef engine fill:#ffffff,stroke:#0a0a0a,stroke-width:4px,color:#0a0a0a,font-weight:bold
+  class CP1,CP2,CP3 cp
+  class E engine

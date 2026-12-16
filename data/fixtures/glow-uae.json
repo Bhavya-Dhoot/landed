@@ -23,8 +23,8 @@
       },
       "taxRate": {
         "value": 0.05,
-        "provenance": "agent_estimate",
-        "confidence": 0.5
+        "provenance": "benchmark_cited",
+        "sourceId": "ae.vat.standard"
       },
       "shelfLifeDays": {
         "value": 720,

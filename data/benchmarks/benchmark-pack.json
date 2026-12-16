@@ -1,96 +1,183 @@
 {
-  "packVersion": "2026-12-16",
+  "packVersion": "2026-12-17",
   "note": "Every entry starts verified:false. Run `node scripts/snapshot-source.mjs <id> <url>` on submission day to fetch the page, store a plain-text snapshot, hash it and check the quote is literally present. Only verified entries may back a 'benchmark_cited' assumption. Entries with an empty sourceUrl must have their URL found (search the sourceTitle) before use — the quotes come from the LANDED research report and have NOT been re-checked against the live pages.",
   "entries": [
     {
       "id": "in.qc.effective_take",
       "region": "IN",
       "metric": "quick_commerce.effective_take_pct_of_mrp",
-      "appliesTo": ["channels.*.retailerMarginPct"],
-      "min": 0.30, "max": 0.45, "unit": "fraction",
+      "appliesTo": [
+        "channels.*.retailerMarginPct"
+      ],
+      "min": 0.3,
+      "max": 0.45,
+      "unit": "fraction",
       "sourceTitle": "FMCGMath — worked quick-commerce P&L for a ₹100 MRP snack",
       "sourceUrl": "",
       "quote": "often 30–45% of MRP",
       "snapshotFile": "in.qc.effective_take.txt",
       "verified": false,
-      "caveat": "Analyst worked example; includes ads, promos and freight — do not double count with adSpendPctOfGmv."
+      "caveat": "Analyst worked example; includes ads, promos and freight — do not double count with adSpendPctOfGmv. Source page not located on 2026-12-17; stays unverified and cannot back a cited assumption."
     },
     {
       "id": "in.blinkit.listing_fee",
       "region": "IN",
       "metric": "quick_commerce.listing_fee_per_sku_per_state_inr",
-      "appliesTo": ["channels.*.listingFeeFixed"],
-      "min": 25000, "max": 25000, "unit": "currency", "currency": "INR",
-      "sourceTitle": "Storyboard18 (July 2025) — Blinkit listing charges",
-      "sourceUrl": "",
-      "quote": "₹25,000 per SKU per state",
+      "appliesTo": [
+        "channels.*.listingFeeFixed"
+      ],
+      "min": 25000,
+      "max": 25000,
+      "unit": "currency",
+      "currency": "INR",
+      "sourceTitle": "Storyboard18 — Quick commerce's ad fee toll: are platforms squeezing out small D2C brands?",
+      "sourceUrl": "https://www.storyboard18.com/brand-marketing/quick-commerces-ad-fee-toll-are-platforms-squeezing-out-small-d2c-brands-73952.htm",
+      "quote": "listing fee of Rs 25,000 per SKU per state",
       "snapshotFile": "in.blinkit.listing_fee.txt",
-      "verified": false,
-      "caveat": "Reported July 2025; credited to a non-refundable ad wallet with expiry — may change."
+      "verified": true,
+      "caveat": "Reported by D2C sellers to Storyboard18 (the platforms did not respond); credited to a non-refundable ad wallet with a 12-month expiry. Confirm current Blinkit terms.",
+      "snapshotSha256": "56e96ed9e65b5b98fa53ddce554af31254ea09f9542b6fabfb45c99e0159e9f9",
+      "retrievedAt": "2026-12-16T20:39:39.287Z"
     },
     {
       "id": "in.d2c.gross_margin_needed",
       "region": "IN",
       "metric": "d2c.gross_margin_threshold_multi_channel",
       "appliesTo": [],
-      "min": 0.50, "max": 0.70, "unit": "fraction",
+      "min": 0.5,
+      "max": 0.7,
+      "unit": "fraction",
       "sourceTitle": "Inflection Point Ventures (Vinay Bansal) on D2C gross margins",
       "sourceUrl": "",
       "quote": "50–70% gross margins",
       "snapshotFile": "in.d2c.gross_margin_needed.txt",
       "verified": false,
-      "caveat": "Context benchmark only (shown beside results); not an engine input."
+      "caveat": "Context benchmark only (shown beside results); not an engine input. Source page not located on 2026-12-17; stays unverified and cannot back a cited assumption."
     },
     {
       "id": "global.cpg.wholesale_vs_retail",
       "region": "GLOBAL",
       "metric": "cpg.wholesale_booked_vs_retail_value",
       "appliesTo": [],
-      "min": 0.5, "max": 0.5, "unit": "fraction",
+      "min": 0.5,
+      "max": 0.5,
+      "unit": "fraction",
       "sourceTitle": "FemFounded — CPG financial reference",
       "sourceUrl": "",
       "quote": "$1 million in wholesale orders booked $500K in actual revenue",
       "snapshotFile": "global.cpg.wholesale_vs_retail.txt",
       "verified": false,
-      "caveat": "Illustrative; used in the 'MRP illusion' explainer only."
+      "caveat": "Illustrative; used in the 'MRP illusion' explainer only. Source page not located on 2026-12-17; stays unverified and cannot back a cited assumption."
     },
     {
       "id": "global.cpg.failure_rate",
       "region": "GLOBAL",
       "metric": "cpg.new_brand_failure_rate",
       "appliesTo": [],
-      "min": 0.85, "max": 0.85, "unit": "fraction",
+      "min": 0.85,
+      "max": 0.85,
+      "unit": "fraction",
       "sourceTitle": "K-38 Consulting — Why CPG Brands Fail: The Cash Flow Crisis Explained",
       "sourceUrl": "",
       "quote": "85% of them fail within their first few years",
       "snapshotFile": "global.cpg.failure_rate.txt",
       "verified": false,
-      "caveat": "Consultancy estimate — present as directional, never as fact."
+      "caveat": "Consultancy estimate — present as directional, never as fact. Source page not located on 2026-12-17; stays unverified and cannot back a cited assumption."
     },
     {
       "id": "fr.vat.reduced_food",
       "region": "FR",
       "metric": "vat.reduced_rate_most_food",
-      "appliesTo": ["product.taxRate"],
-      "min": 0.055, "max": 0.055, "unit": "fraction",
-      "sourceTitle": "Service-Public.fr / impots.gouv.fr — taux de TVA",
-      "sourceUrl": "",
-      "quote": "5,5 %",
+      "appliesTo": [
+        "product.taxRate"
+      ],
+      "min": 0.055,
+      "max": 0.055,
+      "unit": "fraction",
+      "sourceTitle": "BOFiP-Impôts BOI-TVA-LIQ-30-10-10 — taux réduit sur les produits alimentaires (impots.gouv.fr)",
+      "sourceUrl": "https://bofip.impots.gouv.fr/bofip/2033-PGP.html/identifiant=BOI-TVA-LIQ-30-10-10-20241009",
+      "quote": "Les produits destinés à l'alimentation humaine sont soumis au taux réduit de 5,5 % de la TVA",
       "snapshotFile": "fr.vat.reduced_food.txt",
-      "verified": false,
-      "caveat": "Applies to most food products; some drinks/confectionery are at 20% — founder must confirm their product's rate."
+      "verified": true,
+      "caveat": "Exceptions apply (alcohol 20%, some confectionery and on-site consumption 10%). The founder must confirm their product's rate.",
+      "snapshotSha256": "6a17b6992f87f790194ebbf4fc4505c43b5577c536bf895cb39887f53fbf6f82",
+      "retrievedAt": "2026-12-16T20:39:41.062Z"
     },
     {
       "id": "ae.vat.standard",
       "region": "AE",
       "metric": "vat.standard_rate",
-      "appliesTo": ["product.taxRate"],
-      "min": 0.05, "max": 0.05, "unit": "fraction",
-      "sourceTitle": "UAE Federal Tax Authority — VAT",
-      "sourceUrl": "",
-      "quote": "5%",
+      "appliesTo": [
+        "product.taxRate"
+      ],
+      "min": 0.05,
+      "max": 0.05,
+      "unit": "fraction",
+      "sourceTitle": "UAE Ministry of Finance — Value Added Tax (VAT)",
+      "sourceUrl": "https://mof.gov.ae/en/public-finance/tax/vat/",
+      "quote": "introduced across the UAE on 1st January 2018 at a standard rate of 5%",
       "snapshotFile": "ae.vat.standard.txt",
-      "verified": false
+      "verified": true,
+      "caveat": "Standard rate; some supplies are zero-rated or exempt.",
+      "snapshotSha256": "7bf451e384857d4794445d7c61758b115eb632bf6f7a3c7b2f114dc347b7a9d5",
+      "retrievedAt": "2026-12-16T20:39:40.411Z"
+    },
+    {
+      "id": "in.pg.razorpay_standard_fee",
+      "region": "IN",
+      "metric": "payment_gateway.fee_pct_of_gmv",
+      "appliesTo": [
+        "channels.*.paymentFeePct"
+      ],
+      "min": 0.02,
+      "max": 0.0236,
+      "unit": "fraction",
+      "sourceTitle": "Razorpay — Payment Gateway pricing",
+      "sourceUrl": "https://razorpay.com/pricing/",
+      "quote": "standard platform fee of 2% + GST per successful domestic transaction",
+      "snapshotFile": "in.pg.razorpay_standard_fee.txt",
+      "verified": true,
+      "caveat": "List price; 0.0236 includes 18% GST on the fee. Some methods (Amex, international, EMI) cost more.",
+      "snapshotSha256": "4ca634fc778c33b7daed257a9ea83089f517a7aab0f87a2caf5d51fb0a6ef960",
+      "retrievedAt": "2026-12-16T20:39:42.920Z"
+    },
+    {
+      "id": "ae.pg.stripe_domestic_card_fee",
+      "region": "AE",
+      "metric": "payment_gateway.fee_pct_of_gmv",
+      "appliesTo": [
+        "channels.*.paymentFeePct"
+      ],
+      "min": 0.029,
+      "max": 0.029,
+      "unit": "fraction",
+      "sourceTitle": "Stripe UAE — pricing",
+      "sourceUrl": "https://stripe.com/en-ae/pricing",
+      "quote": "2.9% + AED 1.00 per successful transaction for domestic cards",
+      "snapshotFile": "ae.pg.stripe_domestic_card_fee.txt",
+      "verified": true,
+      "caveat": "Percentage part only; the AED 1.00 fixed fee per transaction belongs in fulfilmentPerUnit.",
+      "snapshotSha256": "d996bb176746406a8d54eaab542fb957e41bae3e93f45d4eb86f1ca992a4b820",
+      "retrievedAt": "2026-12-16T20:39:44.433Z"
+    },
+    {
+      "id": "fr.pg.stripe_eea_card_fee",
+      "region": "FR",
+      "metric": "payment_gateway.fee_pct_of_gmv",
+      "appliesTo": [
+        "channels.*.paymentFeePct"
+      ],
+      "min": 0.015,
+      "max": 0.015,
+      "unit": "fraction",
+      "sourceTitle": "Stripe France — tarifs",
+      "sourceUrl": "https://stripe.com/fr/pricing",
+      "quote": "1,5 % + 0,25 € pour les cartes standard",
+      "snapshotFile": "fr.pg.stripe_eea_card_fee.txt",
+      "verified": true,
+      "caveat": "Standard EEA cards, percentage part only; the €0.25 fixed fee belongs in fulfilmentPerUnit.",
+      "snapshotSha256": "46236eafdf41bf9897625dab40221bcb9549d6b88600442ce6416910a4e9c3c9",
+      "retrievedAt": "2026-12-16T20:39:45.345Z"
     }
   ]
 }

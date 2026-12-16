@@ -139,8 +139,8 @@
         },
         "listingFeeFixed": {
           "value": 25000,
-          "provenance": "agent_estimate",
-          "confidence": 0.3
+          "provenance": "benchmark_cited",
+          "sourceId": "in.blinkit.listing_fee"
         }
       },
       {

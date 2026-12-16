@@ -23,8 +23,8 @@
       },
       "taxRate": {
         "value": 0.055,
-        "provenance": "agent_estimate",
-        "confidence": 0.5
+        "provenance": "benchmark_cited",
+        "sourceId": "fr.vat.reduced_food"
       },
       "shelfLifeDays": {
         "value": 120,

@@ -32,7 +32,7 @@ const fixtures = {
       cogs: { bomPerUnit: F(14), packagingPerUnit: F(3.5), conversionPerUnit: E(4, 0.35), inboundFreightPerUnit: E(1.2), wastagePct: E(0.04) },
       supply: { moqUnits: F(10000), supplierDepositPct: F(0.5), supplierBalanceDays: F(30), leadTimeDays: F(21) },
       channels: [
-        ch("blinkit", "Blinkit (quick commerce)", "quick_commerce", { monthlyUnits: E(900, 0.3), promo: E(0.1), retailer: E(0.25, 0.35), distributor: E(0.06), freight: E(1.5), ads: E(0.12, 0.3), returns: E(0.03), payDays: E(30), listing: E(25000, 0.3) }),
+        ch("blinkit", "Blinkit (quick commerce)", "quick_commerce", { monthlyUnits: E(900, 0.3), promo: E(0.1), retailer: E(0.25, 0.35), distributor: E(0.06), freight: E(1.5), ads: E(0.12, 0.3), returns: E(0.03), payDays: E(30), listing: B(25000, "in.blinkit.listing_fee") }),
         ch("amazon", "Amazon.in", "marketplace", { monthlyUnits: E(500, 0.3), promo: E(0.08), commission: E(0.16, 0.35), fulfil: E(6), freight: E(1), ads: E(0.1), returns: E(0.04), payDays: E(14) }),
         ch("d2c", "Own D2C site", "d2c", { monthlyUnits: E(300, 0.3), promo: E(0.05), payFee: E(0.02), fulfil: E(8), freight: E(9), ads: E(0.22, 0.3), returns: E(0.05), payDays: E(3) }),
       ],
@@ -43,7 +43,7 @@ const fixtures = {
     meta: { title: "Kombu — 330 ml kombucha, France", fictional: true, blindCall: { cm2PctByChannel: { retail: 0.3, d2c: 0.5 }, peakCash: 8000, firstChannel: "retail" } },
     model: {
       schemaVersion: "1.0",
-      product: { name: "Kombu", currency: "EUR", packLabel: "330 ml bottle", consumerPrice: F(3.2), taxRate: E(0.055, 0.5), shelfLifeDays: F(120), minRemainingShelfLifePct: E(0.5) },
+      product: { name: "Kombu", currency: "EUR", packLabel: "330 ml bottle", consumerPrice: F(3.2), taxRate: B(0.055, "fr.vat.reduced_food"), shelfLifeDays: F(120), minRemainingShelfLifePct: E(0.5) },
       cogs: { bomPerUnit: F(0.35), packagingPerUnit: F(0.42), conversionPerUnit: E(0.45), inboundFreightPerUnit: E(0.08), wastagePct: E(0.05) },
       supply: { moqUnits: F(12000), supplierDepositPct: F(0.3), supplierBalanceDays: F(45), leadTimeDays: F(28) },
       channels: [
@@ -57,7 +57,7 @@ const fixtures = {
     meta: { title: "Glow Serum — 30 ml skincare, UAE", fictional: true, blindCall: { cm2PctByChannel: { noon: 0.4, d2c: 0.55 }, peakCash: 60000, firstChannel: "d2c" } },
     model: {
       schemaVersion: "1.0",
-      product: { name: "Glow Serum", currency: "AED", packLabel: "30 ml bottle", consumerPrice: F(129), taxRate: E(0.05, 0.5), shelfLifeDays: F(720), minRemainingShelfLifePct: E(0.5) },
+      product: { name: "Glow Serum", currency: "AED", packLabel: "30 ml bottle", consumerPrice: F(129), taxRate: B(0.05, "ae.vat.standard"), shelfLifeDays: F(720), minRemainingShelfLifePct: E(0.5) },
       cogs: { bomPerUnit: F(9), packagingPerUnit: F(7), conversionPerUnit: E(5), inboundFreightPerUnit: E(2.5), wastagePct: E(0.02) },
       supply: { moqUnits: F(3000), supplierDepositPct: F(0.5), supplierBalanceDays: F(0), leadTimeDays: F(45) },
       channels: [

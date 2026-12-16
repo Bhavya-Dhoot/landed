@@ -2,16 +2,24 @@
 
 LANDED is built so the founder **thinks harder**, not less. The agent never decides and has no tools that act outside the app.
 
-| Checkpoint | What the founder must do | Why it strengthens judgment |
-|---|---|---|
-| ★ CP1 Blind call | Guess CM2% per channel, cash needed and first channel **before** seeing any output (timestamped) | Gives the founder a baseline to measure their intuition against; prevents anchoring on the agent |
-| ★ CP2 Assumption ledger | Confirm or edit the 5 inputs that move the result most (locked, no "accept all"); every edit needs a reason | Attention goes where it matters; assumptions become owned, not inherited |
-| Reveal + calibration | See the gap between the guess and the model (score 0–100) | Turns a surprise into learning; trains intuition for the next decision |
-| Red team | Read grounded failure stories, each ending in a question, not advice | Forces a pre-mortem without telling the founder what to do |
-| ★ CP3 Decision memo | Choose go / modify / no-go per channel (no default) with a written rationale and "what would change my mind" | The decision and its reasoning are the founder's, in their words, exported with the evidence |
+| Checkpoint | What the founder must do | Why it strengthens judgment | How it is enforced |
+|---|---|---|---|
+| ★ CP1 Blind call | Guess CM2 % per channel, cash needed and first channel **before** seeing any output (timestamped) | A baseline to measure intuition against; no anchoring on the agent | `lib/flow.ts` guard + render-time check; Playwright asserts no engine number is on screen before it is saved; the audit log proves it preceded the engine |
+| ★ CP2 Assumption ledger | Confirm or edit the 5 inputs that move the result most (locked, no "accept all"); every edit needs a reason | Attention goes where it matters; assumptions become owned, not inherited | Continue disabled until all 5 resolved (unit + e2e tested); edits without a ≥ 5-char reason are refused |
+| Reveal + calibration | See the gap between the guess and the model (score 0–100, dumbbell chart) | Turns a surprise into learning | Calibration is computed by `calibrate()` in the engine |
+| Red team | Read grounded failure stories, each ending in a question, not advice | A pre-mortem without being told what to do | Grounding validator deletes ungrounded claims; a lint flags "you should…" phrasing |
+| ★ CP3 Decision memo | Go / modify / no-go per channel (no default) + written rationale (≥ 20 chars) + "what would change my mind" | The decision and its reasoning are the founder's own words, exported with the evidence | Decision fields change only from UI events; a store test proves API results never touch them |
 
 ## Autonomy ladder
-L0 inform → L1 suggest (agent) → L2 confirm → L3 decide (founder only) → L4 external action (nobody, by design).
+L0 inform → L1 suggest (agent) → L2 confirm → L3 decide (founder only) → L4 external action (nobody, by design: no tool can email, order or pay).
 
 ## Evidence it works
-MEASURED: calibration scores before/after, decisions changed, survey quotes from user tests.
+MEASURED: calibration scores, decisions changed after the reveal, and survey quotes from the user tests (`docs/USER_TEST_PROTOCOL.md`).
+
+For reference, the sample founders' blind calls vs the model (fictional fixtures, engine output):
+
+| Sample | Guess vs model, cash needed | Biggest CM2 miss |
+|---|---|---|
+| Nourish Bar (IN) | ₹1.5 L guessed → ₹2.55 L (1.7×) | Own D2C: 45 % guessed → −15.6 % |
+| Kombu (FR) | €8,000 → €15,547 (1.9×) | Own D2C: 50 % → −16.9 % |
+| Glow Serum (AE) | AED 60,000 → AED 71,045 (1.2×) | Own D2C: 55 % → 20.9 % |
