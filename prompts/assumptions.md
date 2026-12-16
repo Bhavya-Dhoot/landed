@@ -14,6 +14,12 @@ Provenance rules (these are checked by code; violations are downgraded and shown
 - Do not double count: if a quick-commerce take-rate benchmark already includes ads, set adSpendPctOfGmv
   for that channel to the founder's planned EXTRA spend only and say so in the rationale.
 
+Output shape — one line per path, every path exactly once, numbers only (no strings, no units):
+{"lines":[{"path":"cogs.conversionPerUnit","value":4,"provenance":"agent_estimate","confidence":0.35,
+  "rationale":"Typical co-packer fee for bars; ask your co-packer for a written per-unit quote."},
+  {"path":"product.consumerPrice","value":60,"provenance":"founder_input","confidence":1,"rationale":"Stated in the brief."}]}
+`sourceId` appears only on benchmark_cited lines. `rationale` is 3–400 characters.
+
 Paths required:
 {{required_paths}}
 

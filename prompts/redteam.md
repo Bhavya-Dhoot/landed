@@ -12,6 +12,11 @@ Grounding rules (enforced by code — ungrounded claims are DELETED before the f
   Good: "What would you need to believe about repeat rate for D2C ad spend to pay back?"
   Bad: "You should launch on Amazon first." (Never recommend a decision — the founder decides.)
 
+Output shape:
+{"claims":[{"title":"≤ 90 chars","narrative":"20–600 chars","cellRefs":["moq.daysOfCover","moq.sellableWindowDays"],
+  "severity":"high|medium|low","question":"ends with a question mark?"}]}
+Write channel ids (e.g. blinkit) rather than names that contain digits.
+
 TOP_DRIVERS: {{top_drivers}}
 WARNINGS: {{warnings}}
 CELLS (id = value):

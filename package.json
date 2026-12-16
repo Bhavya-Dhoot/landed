@@ -4,16 +4,27 @@
   "version": "1.0.0",
   "type": "module",
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "fixtures": "node scripts/make-fixtures.mjs",
     "test": "pnpm -r --if-present test",
-    "typecheck": "pnpm -r --if-present typecheck",
+    "typecheck": "pnpm -r --if-present typecheck && tsc -p scripts/tsconfig.json",
     "golden": "pnpm --filter @landed/engine golden",
     "verify:sources": "node scripts/verify-benchmark-pack.mjs",
     "dev": "pnpm --filter @landed/web dev",
     "build": "pnpm -r --if-present build",
     "e2e": "pnpm --filter @landed/web e2e",
-    "check": "pnpm typecheck && pnpm test && pnpm verify:sources"
+    "check": "pnpm typecheck && pnpm test && pnpm verify:sources",
+    "record": "tsx scripts/record-replays.ts",
+    "eval": "tsx scripts/eval-prompts.ts"
+  },
+  "devDependencies": {
+    "@landed/agent-core": "workspace:*",
+    "@landed/engine": "workspace:*",
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
   }
 }

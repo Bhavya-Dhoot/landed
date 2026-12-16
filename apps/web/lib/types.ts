@@ -63,6 +63,7 @@ export interface RedTeamResponse {
 export interface HealthResponse {
   mode: LandedMode;
   providers: { name: string; model: string; available: boolean }[];
+  liveChain: { name: string; model: string; available: boolean }[];
   replays: number;
   verifiedBenchmarks: number;
   dailyCap: number;
