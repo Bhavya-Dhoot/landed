@@ -130,7 +130,15 @@ export function AssumptionsStep() {
               {accepted.map((v) => (
                 <div key={v.path} className="mb-2 border-2 border-ink p-3">
                   <Stamp tone="ok">Verified</Stamp> <span className="mono text-[12px]">{v.path}</span>
-                  <p className="mt-1 text-[13px]">{v.reason}</p>
+                  <p className="mt-1 text-[13px]">
+                    {v.reason}
+                    {v.sourceUrl && (
+                      <>
+                        {" · "}
+                        <a href={v.sourceUrl} target="_blank" rel="noreferrer" className="underline decoration-hl decoration-[3px] underline-offset-2">open source ↗</a>
+                      </>
+                    )}
+                  </p>
                 </div>
               ))}
             </div>

@@ -169,6 +169,8 @@ export async function runAssumptions(
     const c: CitationVerdictLite = { path: v.path, accepted: v.accepted, reason: v.reason, injected: injectedPaths.has(v.path) };
     const sid = lines.find((l) => l.path === v.path)?.sourceId;
     if (sid) c.sourceId = sid;
+    const url = deps.pack.find((e) => e.id === sid)?.sourceUrl;
+    if (v.accepted && url) c.sourceUrl = url;
     return c;
   });
   const built = buildModelInput(spec, checked, fixture?.model.horizonDays ? { horizonDays: fixture.model.horizonDays } : {});
@@ -235,7 +237,8 @@ export async function runRedteam(deps: PipelineDeps, body: { input: ModelInput; 
   const lint = kept
     .filter((c) => RECOMMEND_RE.test(`${c.narrative} ${c.question}`))
     .map((c) => `"${c.title}" reads like a recommendation; the founder decides, not the agent.`);
-  if (fixture && body.input !== fixture.model) out.notes.push("Claims recorded against the sample brand; any whose numbers no longer match your edited model are dropped.");
+  if (fixture && out.servedBy === "replay" && JSON.stringify(result.cells) !== JSON.stringify(runModel(fixture.model).cells))
+    out.notes.push("Claims were recorded against the unedited sample brand; any whose numbers no longer match your edited model are dropped.");
   const droppedOut: DroppedClaim[] = dropped.map((d) => ({ ...d, injected: injectedTitles.has(d.claim.title) }));
   return { kept, dropped: droppedOut, lint, trace: out };
 }

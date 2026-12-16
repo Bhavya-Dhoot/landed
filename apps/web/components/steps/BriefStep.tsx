@@ -4,7 +4,7 @@ import type { IntakeSpec } from "@landed/agent-core";
 import { useLanded } from "@/lib/store";
 import { api } from "@/lib/api";
 import { FIXTURES } from "@/lib/fixtures";
-import { ArrowDoodle, Btn, Card, Field, Kicker, Mark, inputCls } from "../doodle";
+import { ArrowDoodle, Btn, Card, Circled, Field, Kicker, Mark, inputCls } from "../doodle";
 
 const KIND_OPTIONS = ["d2c", "marketplace", "quick_commerce", "modern_trade", "general_trade", "export"] as const;
 const REGIONS: Record<string, { label: string; currency: IntakeSpec["currency"] }> = {
@@ -100,7 +100,8 @@ export function BriefStep() {
             </button>
           ))}
         </div>
-        <p className="hand mt-4 text-[16px] text-muted">All three brands are fictional. In demo mode their AI steps are served from recordings, so you need no key and spend no quota.</p>
+        <p className="hand mt-4 text-[16px] text-muted">All three brands are fictional. In demo mode their AI steps are served from recordings (or the fixture data, labelled in the trace), so you need no key and spend no quota.</p>
+        <HowItWorks />
       </aside>
     </div>
   );
@@ -169,6 +170,38 @@ function GuidedForm() {
           <Btn onClick={submit} disabled={!valid}>Continue to the blind call →</Btn>
         </div>
       </Card>
+    </div>
+  );
+}
+
+/** Hand-drawn "how it works": the three checkpoints the founder owns. */
+function HowItWorks() {
+  const steps = [
+    { n: 1, t: "You guess first", d: "CM2 and cash, before any number" },
+    { n: 2, t: "You own the inputs", d: "5 locked drivers, edits need a reason" },
+    { n: 3, t: "You decide", d: "go / modify / no-go, in your words" },
+  ];
+  return (
+    <div className="mt-8">
+      <span className="kicker">The agent does the sums. You make the calls.</span>
+      <ol className="mt-3 space-y-1">
+        {steps.map((st, i) => (
+          <li key={st.n}>
+            <div className="flex items-center gap-3">
+              <Circled n={st.n} active={i === 0} />
+              <div>
+                <div className="text-[15px] font-bold leading-tight">{st.t}</div>
+                <div className="hand text-[16px] leading-tight text-muted">{st.d}</div>
+              </div>
+            </div>
+            {i < steps.length - 1 && (
+              <svg className="ink draw boil ml-[14px] h-6 w-6" viewBox="0 0 24 24" aria-hidden>
+                <path d="M6 2 Q4 12 7 20 M3 15 L7 21 L11 16" pathLength={1} strokeWidth={2.2} />
+              </svg>
+            )}
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

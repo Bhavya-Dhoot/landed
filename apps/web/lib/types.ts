@@ -33,6 +33,7 @@ export interface CitationVerdictLite {
   accepted: boolean;
   reason: string;
   sourceId?: string;
+  sourceUrl?: string;
   injected?: boolean;
 }
 

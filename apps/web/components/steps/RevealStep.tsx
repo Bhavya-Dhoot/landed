@@ -92,12 +92,12 @@ export function RevealStep() {
 
       {cal && (
         <Card seed="calib" tone="white" className="mt-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <div>
+          <div className="flex items-start justify-between gap-6">
+            <div className="min-w-0 flex-1">
               <span className="kicker">Calibration · your gut vs the model</span>
               <h2 className="disp mt-1 text-[28px]">{cal.headline}</h2>
             </div>
-            <div className="text-right" data-testid="calibration-score">
+            <div className="shrink-0 border-2 border-ink bg-hl px-4 py-2 text-center" data-testid="calibration-score">
               <div className="disp text-[56px] leading-none">{cal.score}</div>
               <div className="mono text-[11px] text-muted">calibration score / 100</div>
             </div>

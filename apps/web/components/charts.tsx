@@ -189,8 +189,8 @@ export function Dumbbell({ report, names }: { report: CalibrationReport; names: 
   const lo = Math.min(-0.2, ...vals) - 0.05;
   const hi = Math.max(0.6, ...vals) + 0.05;
   const x = (v: number) => 180 + ((v - lo) / (hi - lo)) * 500;
-  const rowH = 48;
-  const h = report.channels.length * rowH + 40;
+  const rowH = 56;
+  const h = report.channels.length * rowH + 56;
   return (
     <svg viewBox={`0 0 720 ${h}`} className="w-full" data-testid="calibration-dumbbell" role="img" aria-label="Your guess versus the model, CM2 % per channel">
       {[lo + 0.05, 0, 0.25, 0.5].filter((t) => t >= lo && t <= hi).map((t) => (
@@ -202,7 +202,7 @@ export function Dumbbell({ report, names }: { report: CalibrationReport; names: 
         </g>
       ))}
       {report.channels.map((c, i) => {
-        const y = 30 + i * rowH;
+        const y = 44 + i * rowH;
         const g = x(c.guessedCm2Pct);
         const m = x(c.computedCm2Pct);
         return (

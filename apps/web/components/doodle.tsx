@@ -121,7 +121,7 @@ export function Check({ className = "h-5 w-5" }: { className?: string }) {
 
 export function ArrowDoodle({ className = "h-6 w-16" }: { className?: string }) {
   return (
-    <svg className={`ink draw ${className}`} viewBox="0 0 64 24" aria-hidden>
+    <svg className={`ink draw boil ${className}`} viewBox="0 0 64 24" aria-hidden>
       <path d="M2 14 Q30 2 58 12 M50 5 L58 12 L49 18" pathLength={1} strokeWidth={2.5} />
     </svg>
   );
