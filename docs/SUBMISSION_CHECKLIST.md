@@ -8,7 +8,7 @@ Deadline: **Fri 18 Dec 2026, 17:00 CET** (target: submit by 15:00 CET). ✅ done
 | English Devpost page | 🧑 | Paste from `docs/DEVPOST_SUBMISSION.md`; fill Inspiration in your own words |
 | Demo video ≤ 3:00 showing a full run with the checkpoints | 🧑 | Script and verified numbers in `docs/VIDEO_SCRIPT.md`. A 30-second teaser is ready: `brag-output/brag.mp4` (not a substitute for the full-run video) |
 | Free way for judges to test (public URL, demo mode, no key) | 🧑 | Deploy steps in README → "Deploy". Set `LANDED_MODE=demo` |
-| Public repo | 🧑 | `gh repo create landed --public --source . --push` (decide first about the Storyboard18 page snapshot, see below) |
+| Public repo | ✅ | https://github.com/Bhavya-Dhoot/landed |
 | Architecture diagram | ✅ | `docs/architecture.png` (also served at `/architecture.png`) |
 | AI Disclosure (incl. Claude Code / Max as build-time) | ✅ / 🧑 | `docs/AI_DISCLOSURE.md`: runtime models, plan, measured calls/tokens done; add any other tool the team used |
 | Time-Saved Report | 🧑 | `docs/TIME_SAVED_REPORT.md`: run 3–5 user tests per `docs/USER_TEST_PROTOCOL.md`; the in-app timer records LANDED time |
