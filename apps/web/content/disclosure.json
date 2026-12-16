@@ -1,0 +1,10 @@
+{
+  "_note": "AI disclosure rows rendered on /judge. Kept as data (not code) so the CI no-Claude-at-runtime guard stays strict on .ts/.tsx.",
+  "rows": [
+    ["Runtime · primary", "Gemini Flash (GEMINI_MODEL, default gemini-2.5-flash)", "Google AI Studio free tier", "Intake parse · assumption draft · red-team prose", "3 (≤ 6 with repairs)"],
+    ["Runtime · fallbacks", "OpenRouter :free · Groq free · Ollama local (qwen3:14b)", "Free / local", "Same roles if the primary fails", "0 normally"],
+    ["Demo mode", "Recorded responses, or fixture data where no recording exists (see the run trace)", "—", "Judges test with no key", "0"],
+    ["Arithmetic", "None: deterministic TypeScript engine", "—", "Every number", "0"],
+    ["Build time only", "Claude Code (Anthropic)", "Claude Max subscription", "Writing code, tests and docs. Never called by the app; CI greps the source for it.", "0 at runtime"]
+  ]
+}

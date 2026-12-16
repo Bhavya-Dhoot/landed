@@ -2,7 +2,7 @@
 // Bundles repo data (fixtures, golden outputs, benchmark pack, snapshots, replays) into
 // apps/web/lib/generated/*.json so the Next.js app imports them statically (works on Vercel too).
 // Client-safe: fixtures.json, golden.json. Server-only: server-data.json (replays, snapshots).
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -36,4 +36,10 @@ writeFileSync(join(out, "server-data.json"), JSON.stringify({ pack, snapshots, r
 const prompts = {};
 for (const f of readdirSync(join(root, "prompts"))) if (f.endsWith(".md")) prompts[f.replace(/\.md$/, "")] = readFileSync(join(root, "prompts", f), "utf8");
 writeFileSync(join(out, "prompts.json"), JSON.stringify(prompts));
+// architecture diagram for /judge
+const png = join(root, "docs/architecture.png");
+if (existsSync(png)) {
+  mkdirSync(join(here, "../public"), { recursive: true });
+  copyFileSync(png, join(here, "../public/architecture.png"));
+}
 console.log(`gen-data: ${fixtures.length} fixtures, ${pack.entries.length} benchmark entries, ${Object.keys(snapshots).length} snapshots, ${replays.length} replays, ${Object.keys(prompts).length} prompts`);

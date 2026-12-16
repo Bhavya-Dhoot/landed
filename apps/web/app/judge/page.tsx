@@ -1,3 +1,6 @@
+import { JudgeLoader } from "@/components/JudgeLoader";
+
+export const metadata = { title: "LANDED · /judge control room" };
 export default function Judge() {
-  return <p className="p-10">/judge is built in step 4.</p>;
+  return <JudgeLoader />;
 }

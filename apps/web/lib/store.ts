@@ -248,8 +248,10 @@ export const createLandedStore = (withPersist = true) => {
     setWhatIf: (driver, factor) => set((s) => ({ whatIf: { ...s.whatIf, [driver]: factor } })),
     setHighlight: (cell) => set(() => ({ highlightCell: cell })),
     markExported: (kind) => {
+      const first = !get().exportedAt;
       set((s) => ({ exportedAt: s.exportedAt ?? now() }));
       get().log("exported", { kind });
+      if (first && typeof localStorage !== "undefined") recordRunSummary(get());
     },
     go: (step) => {
       const s = get();
@@ -273,6 +275,22 @@ export const createLandedStore = (withPersist = true) => {
 };
 
 export const useLanded = createLandedStore(typeof window !== "undefined");
+
+/** Local-only run history for the /judge counters (never sent anywhere). */
+function recordRunSummary(s: LandedState): void {
+  try {
+    const hist = JSON.parse(localStorage.getItem("landed-run-history") ?? "[]") as unknown[];
+    hist.push({
+      at: s.exportedAt,
+      fixtureId: s.fixtureId,
+      durationMs: s.startedAt && s.exportedAt ? Date.parse(s.exportedAt) - Date.parse(s.startedAt) : null,
+      traces: s.traces.map((t) => ({ step: t.step, servedBy: t.servedBy, provider: t.provider, inputTokens: t.inputTokens, outputTokens: t.outputTokens, latencyMs: t.latencyMs, attempts: t.servedBy === "llm" || t.servedBy === "replay" ? Math.max(1, t.attempts.filter((a) => a.ok).length + t.repairs) : 0 })),
+    });
+    localStorage.setItem("landed-run-history", JSON.stringify(hist.slice(-50)));
+  } catch {
+    /* storage full or blocked — counters are optional */
+  }
+}
 
 /** Locked driver → concrete paths (for "channels.*.x" this is every channel's x). */
 export function driverPaths(s: Pick<LandedState, "baseInput">, driver: string): string[] {
