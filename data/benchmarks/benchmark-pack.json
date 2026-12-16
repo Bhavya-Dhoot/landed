@@ -1,0 +1,96 @@
+{
+  "packVersion": "2026-12-16",
+  "note": "Every entry starts verified:false. Run `node scripts/snapshot-source.mjs <id> <url>` on submission day to fetch the page, store a plain-text snapshot, hash it and check the quote is literally present. Only verified entries may back a 'benchmark_cited' assumption. Entries with an empty sourceUrl must have their URL found (search the sourceTitle) before use — the quotes come from the LANDED research report and have NOT been re-checked against the live pages.",
+  "entries": [
+    {
+      "id": "in.qc.effective_take",
+      "region": "IN",
+      "metric": "quick_commerce.effective_take_pct_of_mrp",
+      "appliesTo": ["channels.*.retailerMarginPct"],
+      "min": 0.30, "max": 0.45, "unit": "fraction",
+      "sourceTitle": "FMCGMath — worked quick-commerce P&L for a ₹100 MRP snack",
+      "sourceUrl": "",
+      "quote": "often 30–45% of MRP",
+      "snapshotFile": "in.qc.effective_take.txt",
+      "verified": false,
+      "caveat": "Analyst worked example; includes ads, promos and freight — do not double count with adSpendPctOfGmv."
+    },
+    {
+      "id": "in.blinkit.listing_fee",
+      "region": "IN",
+      "metric": "quick_commerce.listing_fee_per_sku_per_state_inr",
+      "appliesTo": ["channels.*.listingFeeFixed"],
+      "min": 25000, "max": 25000, "unit": "currency", "currency": "INR",
+      "sourceTitle": "Storyboard18 (July 2025) — Blinkit listing charges",
+      "sourceUrl": "",
+      "quote": "₹25,000 per SKU per state",
+      "snapshotFile": "in.blinkit.listing_fee.txt",
+      "verified": false,
+      "caveat": "Reported July 2025; credited to a non-refundable ad wallet with expiry — may change."
+    },
+    {
+      "id": "in.d2c.gross_margin_needed",
+      "region": "IN",
+      "metric": "d2c.gross_margin_threshold_multi_channel",
+      "appliesTo": [],
+      "min": 0.50, "max": 0.70, "unit": "fraction",
+      "sourceTitle": "Inflection Point Ventures (Vinay Bansal) on D2C gross margins",
+      "sourceUrl": "",
+      "quote": "50–70% gross margins",
+      "snapshotFile": "in.d2c.gross_margin_needed.txt",
+      "verified": false,
+      "caveat": "Context benchmark only (shown beside results); not an engine input."
+    },
+    {
+      "id": "global.cpg.wholesale_vs_retail",
+      "region": "GLOBAL",
+      "metric": "cpg.wholesale_booked_vs_retail_value",
+      "appliesTo": [],
+      "min": 0.5, "max": 0.5, "unit": "fraction",
+      "sourceTitle": "FemFounded — CPG financial reference",
+      "sourceUrl": "",
+      "quote": "$1 million in wholesale orders booked $500K in actual revenue",
+      "snapshotFile": "global.cpg.wholesale_vs_retail.txt",
+      "verified": false,
+      "caveat": "Illustrative; used in the 'MRP illusion' explainer only."
+    },
+    {
+      "id": "global.cpg.failure_rate",
+      "region": "GLOBAL",
+      "metric": "cpg.new_brand_failure_rate",
+      "appliesTo": [],
+      "min": 0.85, "max": 0.85, "unit": "fraction",
+      "sourceTitle": "K-38 Consulting — Why CPG Brands Fail: The Cash Flow Crisis Explained",
+      "sourceUrl": "",
+      "quote": "85% of them fail within their first few years",
+      "snapshotFile": "global.cpg.failure_rate.txt",
+      "verified": false,
+      "caveat": "Consultancy estimate — present as directional, never as fact."
+    },
+    {
+      "id": "fr.vat.reduced_food",
+      "region": "FR",
+      "metric": "vat.reduced_rate_most_food",
+      "appliesTo": ["product.taxRate"],
+      "min": 0.055, "max": 0.055, "unit": "fraction",
+      "sourceTitle": "Service-Public.fr / impots.gouv.fr — taux de TVA",
+      "sourceUrl": "",
+      "quote": "5,5 %",
+      "snapshotFile": "fr.vat.reduced_food.txt",
+      "verified": false,
+      "caveat": "Applies to most food products; some drinks/confectionery are at 20% — founder must confirm their product's rate."
+    },
+    {
+      "id": "ae.vat.standard",
+      "region": "AE",
+      "metric": "vat.standard_rate",
+      "appliesTo": ["product.taxRate"],
+      "min": 0.05, "max": 0.05, "unit": "fraction",
+      "sourceTitle": "UAE Federal Tax Authority — VAT",
+      "sourceUrl": "",
+      "quote": "5%",
+      "snapshotFile": "ae.vat.standard.txt",
+      "verified": false
+    }
+  ]
+}

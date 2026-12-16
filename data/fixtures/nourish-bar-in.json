@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "title": "Nourish Bar — 40 g protein bar, India",
+    "fictional": true,
+    "blindCall": {
+      "cm2PctByChannel": {
+        "blinkit": 0.35,
+        "amazon": 0.3,
+        "d2c": 0.45
+      },
+      "peakCash": 150000,
+      "firstChannel": "blinkit"
+    }
+  },
+  "model": {
+    "schemaVersion": "1.0",
+    "product": {
+      "name": "Nourish Bar",
+      "currency": "INR",
+      "packLabel": "40 g bar",
+      "consumerPrice": {
+        "value": 60,
+        "provenance": "founder_input"
+      },
+      "taxRate": {
+        "value": 0.18,
+        "provenance": "agent_estimate",
+        "confidence": 0.5
+      },
+      "shelfLifeDays": {
+        "value": 150,
+        "provenance": "founder_input"
+      },
+      "minRemainingShelfLifePct": {
+        "value": 0.6,
+        "provenance": "agent_estimate",
+        "confidence": 0.5
+      }
+    },
+    "cogs": {
+      "bomPerUnit": {
+        "value": 14,
+        "provenance": "founder_input"
+      },
+      "packagingPerUnit": {
+        "value": 3.5,
+        "provenance": "founder_input"
+      },
+      "conversionPerUnit": {
+        "value": 4,
+        "provenance": "agent_estimate",
+        "confidence": 0.35
+      },
+      "inboundFreightPerUnit": {
+        "value": 1.2,
+        "provenance": "agent_estimate",
+        "confidence": 0.4
+      },
+      "wastagePct": {
+        "value": 0.04,
+        "provenance": "agent_estimate",
+        "confidence": 0.4
+      }
+    },
+    "supply": {
+      "moqUnits": {
+        "value": 10000,
+        "provenance": "founder_input"
+      },
+      "supplierDepositPct": {
+        "value": 0.5,
+        "provenance": "founder_input"
+      },
+      "supplierBalanceDays": {
+        "value": 30,
+        "provenance": "founder_input"
+      },
+      "leadTimeDays": {
+        "value": 21,
+        "provenance": "founder_input"
+      }
+    },
+    "channels": [
+      {
+        "id": "blinkit",
+        "name": "Blinkit (quick commerce)",
+        "kind": "quick_commerce",
+        "monthlyUnits": {
+          "value": 900,
+          "provenance": "agent_estimate",
+          "confidence": 0.3
+        },
+        "promoDiscountPct": {
+          "value": 0.1,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "retailerMarginPct": {
+          "value": 0.25,
+          "provenance": "agent_estimate",
+          "confidence": 0.35
+        },
+        "distributorMarginPct": {
+          "value": 0.06,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "platformCommissionPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "paymentFeePct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "fulfilmentPerUnit": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "outboundFreightPerUnit": {
+          "value": 1.5,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "adSpendPctOfGmv": {
+          "value": 0.12,
+          "provenance": "agent_estimate",
+          "confidence": 0.3
+        },
+        "returnsPct": {
+          "value": 0.03,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "paymentDays": {
+          "value": 30,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "listingFeeFixed": {
+          "value": 25000,
+          "provenance": "agent_estimate",
+          "confidence": 0.3
+        }
+      },
+      {
+        "id": "amazon",
+        "name": "Amazon.in",
+        "kind": "marketplace",
+        "monthlyUnits": {
+          "value": 500,
+          "provenance": "agent_estimate",
+          "confidence": 0.3
+        },
+        "promoDiscountPct": {
+          "value": 0.08,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "retailerMarginPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "distributorMarginPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "platformCommissionPct": {
+          "value": 0.16,
+          "provenance": "agent_estimate",
+          "confidence": 0.35
+        },
+        "paymentFeePct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "fulfilmentPerUnit": {
+          "value": 6,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "outboundFreightPerUnit": {
+          "value": 1,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "adSpendPctOfGmv": {
+          "value": 0.1,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "returnsPct": {
+          "value": 0.04,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "paymentDays": {
+          "value": 14,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "listingFeeFixed": {
+          "value": 0,
+          "provenance": "founder_input"
+        }
+      },
+      {
+        "id": "d2c",
+        "name": "Own D2C site",
+        "kind": "d2c",
+        "monthlyUnits": {
+          "value": 300,
+          "provenance": "agent_estimate",
+          "confidence": 0.3
+        },
+        "promoDiscountPct": {
+          "value": 0.05,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "retailerMarginPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "distributorMarginPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "platformCommissionPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "paymentFeePct": {
+          "value": 0.02,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "fulfilmentPerUnit": {
+          "value": 8,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "outboundFreightPerUnit": {
+          "value": 9,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "adSpendPctOfGmv": {
+          "value": 0.22,
+          "provenance": "agent_estimate",
+          "confidence": 0.3
+        },
+        "returnsPct": {
+          "value": 0.05,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "paymentDays": {
+          "value": 3,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "listingFeeFixed": {
+          "value": 0,
+          "provenance": "founder_input"
+        }
+      }
+    ],
+    "horizonDays": 240
+  }
+}

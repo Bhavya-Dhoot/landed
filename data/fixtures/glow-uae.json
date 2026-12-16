@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "title": "Glow Serum — 30 ml skincare, UAE",
+    "fictional": true,
+    "blindCall": {
+      "cm2PctByChannel": {
+        "noon": 0.4,
+        "d2c": 0.55
+      },
+      "peakCash": 60000,
+      "firstChannel": "d2c"
+    }
+  },
+  "model": {
+    "schemaVersion": "1.0",
+    "product": {
+      "name": "Glow Serum",
+      "currency": "AED",
+      "packLabel": "30 ml bottle",
+      "consumerPrice": {
+        "value": 129,
+        "provenance": "founder_input"
+      },
+      "taxRate": {
+        "value": 0.05,
+        "provenance": "agent_estimate",
+        "confidence": 0.5
+      },
+      "shelfLifeDays": {
+        "value": 720,
+        "provenance": "founder_input"
+      },
+      "minRemainingShelfLifePct": {
+        "value": 0.5,
+        "provenance": "agent_estimate",
+        "confidence": 0.4
+      }
+    },
+    "cogs": {
+      "bomPerUnit": {
+        "value": 9,
+        "provenance": "founder_input"
+      },
+      "packagingPerUnit": {
+        "value": 7,
+        "provenance": "founder_input"
+      },
+      "conversionPerUnit": {
+        "value": 5,
+        "provenance": "agent_estimate",
+        "confidence": 0.4
+      },
+      "inboundFreightPerUnit": {
+        "value": 2.5,
+        "provenance": "agent_estimate",
+        "confidence": 0.4
+      },
+      "wastagePct": {
+        "value": 0.02,
+        "provenance": "agent_estimate",
+        "confidence": 0.4
+      }
+    },
+    "supply": {
+      "moqUnits": {
+        "value": 3000,
+        "provenance": "founder_input"
+      },
+      "supplierDepositPct": {
+        "value": 0.5,
+        "provenance": "founder_input"
+      },
+      "supplierBalanceDays": {
+        "value": 0,
+        "provenance": "founder_input"
+      },
+      "leadTimeDays": {
+        "value": 45,
+        "provenance": "founder_input"
+      }
+    },
+    "channels": [
+      {
+        "id": "noon",
+        "name": "Noon marketplace",
+        "kind": "marketplace",
+        "monthlyUnits": {
+          "value": 180,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "promoDiscountPct": {
+          "value": 0.15,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "retailerMarginPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "distributorMarginPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "platformCommissionPct": {
+          "value": 0.15,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "paymentFeePct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "fulfilmentPerUnit": {
+          "value": 8,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "outboundFreightPerUnit": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "adSpendPctOfGmv": {
+          "value": 0.12,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "returnsPct": {
+          "value": 0.04,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "paymentDays": {
+          "value": 15,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "listingFeeFixed": {
+          "value": 0,
+          "provenance": "founder_input"
+        }
+      },
+      {
+        "id": "d2c",
+        "name": "Own D2C site",
+        "kind": "d2c",
+        "monthlyUnits": {
+          "value": 120,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "promoDiscountPct": {
+          "value": 0.1,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "retailerMarginPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "distributorMarginPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "platformCommissionPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "paymentFeePct": {
+          "value": 0.029,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "fulfilmentPerUnit": {
+          "value": 6,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "outboundFreightPerUnit": {
+          "value": 15,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "adSpendPctOfGmv": {
+          "value": 0.3,
+          "provenance": "agent_estimate",
+          "confidence": 0.3
+        },
+        "returnsPct": {
+          "value": 0.05,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "paymentDays": {
+          "value": 3,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "listingFeeFixed": {
+          "value": 0,
+          "provenance": "founder_input"
+        }
+      }
+    ],
+    "horizonDays": 365
+  }
+}

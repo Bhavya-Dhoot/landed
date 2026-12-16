@@ -1,0 +1,18 @@
+flowchart TD
+  A[Founder brief + optional BOM CSV] --> B[LLM 1 · Intake parser<br/>zod IntakeSpec · repair loop]
+  B --> CP1{{★ CP1 Blind call<br/>founder guesses CM2% & cash · timestamped}}
+  CP1 --> C[LLM 2 · Assumption builder<br/>provenance + confidence per input]
+  C --> V1[Citation verifier<br/>pack entry · snapshot SHA-256 · literal quote · range]
+  V1 --> CP2{{★ CP2 Assumption ledger<br/>top-5 drivers locked · edits need reasons}}
+  CP2 --> E[Deterministic engine · NO LLM<br/>waterfall · CM1/CM2 · MOQ vs shelf life · CCC · daily cash sim · tornado]
+  E --> R[Reveal + calibration gap]
+  R --> D[LLM 3 · Red team pre-mortem]
+  D --> V2[Grounding validator<br/>cell refs exist · every number matches a cell]
+  V2 --> CP3{{★ CP3 Founder decision<br/>go / modify / no-go + rationale · agent cannot write}}
+  CP3 --> O[Exports: First PO Memo · model CSV · audit log · run trace]
+  subgraph Providers[Free-tier provider router · retries + failover]
+    P1[Gemini free] --> P2[OpenRouter :free] --> P3[Groq free] --> P4[Ollama local] --> P5[Replay · demo mode]
+  end
+  B -.-> Providers
+  C -.-> Providers
+  D -.-> Providers

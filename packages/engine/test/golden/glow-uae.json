@@ -1,0 +1,620 @@
+{
+  "engineVersion": "1.0.0",
+  "currency": "AED",
+  "landedCogs": 23.9796,
+  "channels": [
+    {
+      "id": "noon",
+      "name": "Noon marketplace",
+      "consumerPrice": 109.65,
+      "exTaxPrice": 104.4286,
+      "priceToRetailer": 104.4286,
+      "priceToDistributor": 104.4286,
+      "platformCommission": 15.6643,
+      "paymentFee": 0,
+      "fulfilment": 8,
+      "outboundFreight": 0,
+      "netRealisation": 80.7643,
+      "netRealisationAfterReturns": 77.5337,
+      "netRealisationPctOfConsumerPrice": 0.601,
+      "landedCogs": 23.9796,
+      "cm1": 53.5541,
+      "cm1Pct": 0.5128,
+      "adPerUnit": 13.158,
+      "listingPerUnit": 0,
+      "cm2": 40.3961,
+      "cm2Pct": 0.3868,
+      "breakEvenConsumerPrice": 56.68,
+      "firstPoUnits": 1764,
+      "warnings": []
+    },
+    {
+      "id": "d2c",
+      "name": "Own D2C site",
+      "consumerPrice": 116.1,
+      "exTaxPrice": 110.5714,
+      "priceToRetailer": 110.5714,
+      "priceToDistributor": 110.5714,
+      "platformCommission": 0,
+      "paymentFee": 3.3669,
+      "fulfilment": 6,
+      "outboundFreight": 15,
+      "netRealisation": 86.2045,
+      "netRealisationAfterReturns": 81.8943,
+      "netRealisationPctOfConsumerPrice": 0.6348,
+      "landedCogs": 23.9796,
+      "cm1": 57.9147,
+      "cm1Pct": 0.5238,
+      "adPerUnit": 34.83,
+      "listingPerUnit": 0,
+      "cm2": 23.0847,
+      "cm2Pct": 0.2088,
+      "breakEvenConsumerPrice": 84.56,
+      "firstPoUnits": 1176,
+      "warnings": []
+    }
+  ],
+  "blended": {
+    "cm1": 55.2983,
+    "cm1Pct": 0.5174,
+    "cm2": 33.4715,
+    "cm2Pct": 0.3132,
+    "monthlyUnits": 300
+  },
+  "moq": {
+    "units": 3000,
+    "daysOfCover": 294,
+    "sellableWindowDays": 360,
+    "expiryRisk": false,
+    "unitsAtRiskOfExpiry": 0
+  },
+  "workingCapital": {
+    "firstPoCost": 70500,
+    "dio": 192,
+    "dsoWeighted": 10.2,
+    "dpo": 0,
+    "cashConversionCycleDays": 202.2,
+    "peakCashRequired": 71045.49,
+    "peakCashWeek": 6,
+    "breakevenWeek": 25
+  },
+  "cashWeeks": [
+    {
+      "week": 0,
+      "cashOut": 70500,
+      "cashIn": 0,
+      "cumulative": -70500,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 1,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -70500,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 2,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -70500,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 3,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -70500,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 4,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -70500,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 5,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -70500,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 6,
+      "cashOut": 873.07,
+      "cashIn": 327.58,
+      "cumulative": -71045.49,
+      "unitsSold": 40,
+      "inventoryUnits": 2900
+    },
+    {
+      "week": 7,
+      "cashOut": 1527.88,
+      "cashIn": 2293.04,
+      "cumulative": -70280.33,
+      "unitsSold": 70,
+      "inventoryUnits": 2830
+    },
+    {
+      "week": 8,
+      "cashOut": 1527.88,
+      "cashIn": 3688.65,
+      "cumulative": -68119.56,
+      "unitsSold": 70,
+      "inventoryUnits": 2760
+    },
+    {
+      "week": 9,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -64097.98,
+      "unitsSold": 70,
+      "inventoryUnits": 2690
+    },
+    {
+      "week": 10,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -60076.4,
+      "unitsSold": 70,
+      "inventoryUnits": 2620
+    },
+    {
+      "week": 11,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -56054.82,
+      "unitsSold": 70,
+      "inventoryUnits": 2550
+    },
+    {
+      "week": 12,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -52033.24,
+      "unitsSold": 70,
+      "inventoryUnits": 2480
+    },
+    {
+      "week": 13,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -48011.66,
+      "unitsSold": 70,
+      "inventoryUnits": 2410
+    },
+    {
+      "week": 14,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -43990.08,
+      "unitsSold": 70,
+      "inventoryUnits": 2340
+    },
+    {
+      "week": 15,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -39968.5,
+      "unitsSold": 70,
+      "inventoryUnits": 2270
+    },
+    {
+      "week": 16,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -35946.92,
+      "unitsSold": 70,
+      "inventoryUnits": 2200
+    },
+    {
+      "week": 17,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -31925.34,
+      "unitsSold": 70,
+      "inventoryUnits": 2130
+    },
+    {
+      "week": 18,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -27903.76,
+      "unitsSold": 70,
+      "inventoryUnits": 2060
+    },
+    {
+      "week": 19,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -23882.18,
+      "unitsSold": 70,
+      "inventoryUnits": 1990
+    },
+    {
+      "week": 20,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -19860.6,
+      "unitsSold": 70,
+      "inventoryUnits": 1920
+    },
+    {
+      "week": 21,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -15839.02,
+      "unitsSold": 70,
+      "inventoryUnits": 1850
+    },
+    {
+      "week": 22,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -11817.44,
+      "unitsSold": 70,
+      "inventoryUnits": 1780
+    },
+    {
+      "week": 23,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -7795.86,
+      "unitsSold": 70,
+      "inventoryUnits": 1710
+    },
+    {
+      "week": 24,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": -3774.28,
+      "unitsSold": 70,
+      "inventoryUnits": 1640
+    },
+    {
+      "week": 25,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 247.3,
+      "unitsSold": 70,
+      "inventoryUnits": 1570
+    },
+    {
+      "week": 26,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 4268.88,
+      "unitsSold": 70,
+      "inventoryUnits": 1500
+    },
+    {
+      "week": 27,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 8290.46,
+      "unitsSold": 70,
+      "inventoryUnits": 1430
+    },
+    {
+      "week": 28,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 12312.04,
+      "unitsSold": 70,
+      "inventoryUnits": 1360
+    },
+    {
+      "week": 29,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 16333.62,
+      "unitsSold": 70,
+      "inventoryUnits": 1290
+    },
+    {
+      "week": 30,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 20355.2,
+      "unitsSold": 70,
+      "inventoryUnits": 1220
+    },
+    {
+      "week": 31,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 24376.78,
+      "unitsSold": 70,
+      "inventoryUnits": 1150
+    },
+    {
+      "week": 32,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 28398.36,
+      "unitsSold": 70,
+      "inventoryUnits": 1080
+    },
+    {
+      "week": 33,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 32419.94,
+      "unitsSold": 70,
+      "inventoryUnits": 1010
+    },
+    {
+      "week": 34,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 36441.52,
+      "unitsSold": 70,
+      "inventoryUnits": 940
+    },
+    {
+      "week": 35,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 40463.1,
+      "unitsSold": 70,
+      "inventoryUnits": 870
+    },
+    {
+      "week": 36,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 44484.67,
+      "unitsSold": 70,
+      "inventoryUnits": 800
+    },
+    {
+      "week": 37,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 48506.25,
+      "unitsSold": 70,
+      "inventoryUnits": 730
+    },
+    {
+      "week": 38,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 52527.83,
+      "unitsSold": 70,
+      "inventoryUnits": 660
+    },
+    {
+      "week": 39,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 56549.41,
+      "unitsSold": 70,
+      "inventoryUnits": 590
+    },
+    {
+      "week": 40,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 60570.99,
+      "unitsSold": 70,
+      "inventoryUnits": 520
+    },
+    {
+      "week": 41,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 64592.57,
+      "unitsSold": 70,
+      "inventoryUnits": 450
+    },
+    {
+      "week": 42,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 68614.15,
+      "unitsSold": 70,
+      "inventoryUnits": 380
+    },
+    {
+      "week": 43,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 72635.73,
+      "unitsSold": 70,
+      "inventoryUnits": 310
+    },
+    {
+      "week": 44,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 76657.31,
+      "unitsSold": 70,
+      "inventoryUnits": 240
+    },
+    {
+      "week": 45,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 80678.89,
+      "unitsSold": 70,
+      "inventoryUnits": 170
+    },
+    {
+      "week": 46,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 84700.47,
+      "unitsSold": 70,
+      "inventoryUnits": 100
+    },
+    {
+      "week": 47,
+      "cashOut": 1527.88,
+      "cashIn": 5549.46,
+      "cumulative": 88722.05,
+      "unitsSold": 70,
+      "inventoryUnits": 30
+    },
+    {
+      "week": 48,
+      "cashOut": 654.8,
+      "cashIn": 5221.88,
+      "cumulative": 93289.13,
+      "unitsSold": 30,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 49,
+      "cashOut": 0,
+      "cashIn": 3256.42,
+      "cumulative": 96545.54,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 50,
+      "cashOut": 0,
+      "cashIn": 1860.81,
+      "cumulative": 98406.35,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 51,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": 98406.35,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 52,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": 98406.35,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    }
+  ],
+  "cells": {
+    "cogs.landed": 23.9796,
+    "ch.noon.consumerPrice": 109.65,
+    "ch.noon.exTaxPrice": 104.4286,
+    "ch.noon.priceToRetailer": 104.4286,
+    "ch.noon.priceToDistributor": 104.4286,
+    "ch.noon.platformCommission": 15.6643,
+    "ch.noon.paymentFee": 0,
+    "ch.noon.fulfilment": 8,
+    "ch.noon.outboundFreight": 0,
+    "ch.noon.netRealisation": 80.7643,
+    "ch.noon.netRealisationAfterReturns": 77.5337,
+    "ch.noon.netRealisationPctOfConsumerPrice": 0.601,
+    "ch.noon.cm1": 53.5541,
+    "ch.noon.cm1Pct": 0.5128,
+    "ch.noon.adPerUnit": 13.158,
+    "ch.noon.listingPerUnit": 0,
+    "ch.noon.cm2": 40.3961,
+    "ch.noon.cm2Pct": 0.3868,
+    "ch.noon.firstPoUnits": 1764,
+    "ch.noon.breakEvenConsumerPrice": 56.68,
+    "ch.d2c.consumerPrice": 116.1,
+    "ch.d2c.exTaxPrice": 110.5714,
+    "ch.d2c.priceToRetailer": 110.5714,
+    "ch.d2c.priceToDistributor": 110.5714,
+    "ch.d2c.platformCommission": 0,
+    "ch.d2c.paymentFee": 3.3669,
+    "ch.d2c.fulfilment": 6,
+    "ch.d2c.outboundFreight": 15,
+    "ch.d2c.netRealisation": 86.2045,
+    "ch.d2c.netRealisationAfterReturns": 81.8943,
+    "ch.d2c.netRealisationPctOfConsumerPrice": 0.6348,
+    "ch.d2c.cm1": 57.9147,
+    "ch.d2c.cm1Pct": 0.5238,
+    "ch.d2c.adPerUnit": 34.83,
+    "ch.d2c.listingPerUnit": 0,
+    "ch.d2c.cm2": 23.0847,
+    "ch.d2c.cm2Pct": 0.2088,
+    "ch.d2c.firstPoUnits": 1176,
+    "ch.d2c.breakEvenConsumerPrice": 84.56,
+    "blended.cm1": 55.2983,
+    "blended.cm1Pct": 0.5174,
+    "blended.cm2": 33.4715,
+    "blended.cm2Pct": 0.3132,
+    "blended.monthlyUnits": 300,
+    "moq.units": 3000,
+    "moq.daysOfCover": 294,
+    "moq.sellableWindowDays": 360,
+    "moq.unitsAtRiskOfExpiry": 0,
+    "moq.expiryRisk": 0,
+    "wc.firstPoCost": 70500,
+    "wc.dio": 192,
+    "wc.dsoWeighted": 10.2,
+    "wc.dpo": 0,
+    "wc.cashConversionCycleDays": 202.2,
+    "wc.peakCashRequired": 71045.49,
+    "wc.peakCashWeek": 6,
+    "wc.breakevenWeek": 25,
+    "cash.w0.cumulative": -70500,
+    "cash.w1.cumulative": -70500,
+    "cash.w2.cumulative": -70500,
+    "cash.w3.cumulative": -70500,
+    "cash.w4.cumulative": -70500,
+    "cash.w5.cumulative": -70500,
+    "cash.w6.cumulative": -71045.49,
+    "cash.w7.cumulative": -70280.33,
+    "cash.w8.cumulative": -68119.56,
+    "cash.w9.cumulative": -64097.98,
+    "cash.w10.cumulative": -60076.4,
+    "cash.w11.cumulative": -56054.82,
+    "cash.w12.cumulative": -52033.24,
+    "cash.w13.cumulative": -48011.66,
+    "cash.w14.cumulative": -43990.08,
+    "cash.w15.cumulative": -39968.5,
+    "cash.w16.cumulative": -35946.92,
+    "cash.w17.cumulative": -31925.34,
+    "cash.w18.cumulative": -27903.76,
+    "cash.w19.cumulative": -23882.18,
+    "cash.w20.cumulative": -19860.6,
+    "cash.w21.cumulative": -15839.02,
+    "cash.w22.cumulative": -11817.44,
+    "cash.w23.cumulative": -7795.86,
+    "cash.w24.cumulative": -3774.28,
+    "cash.w25.cumulative": 247.3,
+    "cash.w26.cumulative": 4268.88,
+    "cash.w27.cumulative": 8290.46,
+    "cash.w28.cumulative": 12312.04,
+    "cash.w29.cumulative": 16333.62,
+    "cash.w30.cumulative": 20355.2,
+    "cash.w31.cumulative": 24376.78,
+    "cash.w32.cumulative": 28398.36,
+    "cash.w33.cumulative": 32419.94,
+    "cash.w34.cumulative": 36441.52,
+    "cash.w35.cumulative": 40463.1,
+    "cash.w36.cumulative": 44484.67,
+    "cash.w37.cumulative": 48506.25,
+    "cash.w38.cumulative": 52527.83,
+    "cash.w39.cumulative": 56549.41,
+    "cash.w40.cumulative": 60570.99,
+    "cash.w41.cumulative": 64592.57,
+    "cash.w42.cumulative": 68614.15,
+    "cash.w43.cumulative": 72635.73,
+    "cash.w44.cumulative": 76657.31,
+    "cash.w45.cumulative": 80678.89,
+    "cash.w46.cumulative": 84700.47,
+    "cash.w47.cumulative": 88722.05,
+    "cash.w48.cumulative": 93289.13,
+    "cash.w49.cumulative": 96545.54,
+    "cash.w50.cumulative": 98406.35,
+    "cash.w51.cumulative": 98406.35,
+    "cash.w52.cumulative": 98406.35
+  },
+  "warnings": []
+}

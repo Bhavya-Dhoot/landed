@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "title": "Kombu — 330 ml kombucha, France",
+    "fictional": true,
+    "blindCall": {
+      "cm2PctByChannel": {
+        "retail": 0.3,
+        "d2c": 0.5
+      },
+      "peakCash": 8000,
+      "firstChannel": "retail"
+    }
+  },
+  "model": {
+    "schemaVersion": "1.0",
+    "product": {
+      "name": "Kombu",
+      "currency": "EUR",
+      "packLabel": "330 ml bottle",
+      "consumerPrice": {
+        "value": 3.2,
+        "provenance": "founder_input"
+      },
+      "taxRate": {
+        "value": 0.055,
+        "provenance": "agent_estimate",
+        "confidence": 0.5
+      },
+      "shelfLifeDays": {
+        "value": 120,
+        "provenance": "founder_input"
+      },
+      "minRemainingShelfLifePct": {
+        "value": 0.5,
+        "provenance": "agent_estimate",
+        "confidence": 0.4
+      }
+    },
+    "cogs": {
+      "bomPerUnit": {
+        "value": 0.35,
+        "provenance": "founder_input"
+      },
+      "packagingPerUnit": {
+        "value": 0.42,
+        "provenance": "founder_input"
+      },
+      "conversionPerUnit": {
+        "value": 0.45,
+        "provenance": "agent_estimate",
+        "confidence": 0.4
+      },
+      "inboundFreightPerUnit": {
+        "value": 0.08,
+        "provenance": "agent_estimate",
+        "confidence": 0.4
+      },
+      "wastagePct": {
+        "value": 0.05,
+        "provenance": "agent_estimate",
+        "confidence": 0.4
+      }
+    },
+    "supply": {
+      "moqUnits": {
+        "value": 12000,
+        "provenance": "founder_input"
+      },
+      "supplierDepositPct": {
+        "value": 0.3,
+        "provenance": "founder_input"
+      },
+      "supplierBalanceDays": {
+        "value": 45,
+        "provenance": "founder_input"
+      },
+      "leadTimeDays": {
+        "value": 28,
+        "provenance": "founder_input"
+      }
+    },
+    "channels": [
+      {
+        "id": "retail",
+        "name": "Épiceries fines & organic retail",
+        "kind": "modern_trade",
+        "monthlyUnits": {
+          "value": 2200,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "promoDiscountPct": {
+          "value": 0,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "retailerMarginPct": {
+          "value": 0.35,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "distributorMarginPct": {
+          "value": 0.2,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "platformCommissionPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "paymentFeePct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "fulfilmentPerUnit": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "outboundFreightPerUnit": {
+          "value": 0.12,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "adSpendPctOfGmv": {
+          "value": 0.03,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "returnsPct": {
+          "value": 0.02,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "paymentDays": {
+          "value": 60,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "listingFeeFixed": {
+          "value": 0,
+          "provenance": "founder_input"
+        }
+      },
+      {
+        "id": "d2c",
+        "name": "Own D2C site (6-packs)",
+        "kind": "d2c",
+        "monthlyUnits": {
+          "value": 400,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "promoDiscountPct": {
+          "value": 0,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "retailerMarginPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "distributorMarginPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "platformCommissionPct": {
+          "value": 0,
+          "provenance": "founder_input"
+        },
+        "paymentFeePct": {
+          "value": 0.018,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "fulfilmentPerUnit": {
+          "value": 0.6,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "outboundFreightPerUnit": {
+          "value": 0.9,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "adSpendPctOfGmv": {
+          "value": 0.18,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "returnsPct": {
+          "value": 0.03,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "paymentDays": {
+          "value": 2,
+          "provenance": "agent_estimate",
+          "confidence": 0.4
+        },
+        "listingFeeFixed": {
+          "value": 0,
+          "provenance": "founder_input"
+        }
+      }
+    ],
+    "horizonDays": 240
+  }
+}

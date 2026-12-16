@@ -1,0 +1,471 @@
+{
+  "engineVersion": "1.0.0",
+  "currency": "EUR",
+  "landedCogs": 1.3684,
+  "channels": [
+    {
+      "id": "retail",
+      "name": "Épiceries fines & organic retail",
+      "consumerPrice": 3.2,
+      "exTaxPrice": 3.0332,
+      "priceToRetailer": 1.9716,
+      "priceToDistributor": 1.5773,
+      "platformCommission": 0,
+      "paymentFee": 0,
+      "fulfilment": 0,
+      "outboundFreight": 0.12,
+      "netRealisation": 1.4573,
+      "netRealisationAfterReturns": 1.4281,
+      "netRealisationPctOfConsumerPrice": 0.4463,
+      "landedCogs": 1.3684,
+      "cm1": 0.0597,
+      "cm1Pct": 0.0197,
+      "adPerUnit": 0.096,
+      "listingPerUnit": 0,
+      "cm2": -0.0363,
+      "cm2Pct": -0.012,
+      "breakEvenConsumerPrice": 3.28,
+      "firstPoUnits": 9646.15,
+      "warnings": [
+        "Épiceries fines & organic retail: CM2 is negative (-0.04 per unit).",
+        "Épiceries fines & organic retail: only 45% of the consumer price reaches the brand — models built on consumer price overstate revenue."
+      ]
+    },
+    {
+      "id": "d2c",
+      "name": "Own D2C site (6-packs)",
+      "consumerPrice": 3.2,
+      "exTaxPrice": 3.0332,
+      "priceToRetailer": 3.0332,
+      "priceToDistributor": 3.0332,
+      "platformCommission": 0,
+      "paymentFee": 0.0576,
+      "fulfilment": 0.6,
+      "outboundFreight": 0.9,
+      "netRealisation": 1.4756,
+      "netRealisationAfterReturns": 1.4313,
+      "netRealisationPctOfConsumerPrice": 0.4473,
+      "landedCogs": 1.3684,
+      "cm1": 0.0629,
+      "cm1Pct": 0.0207,
+      "adPerUnit": 0.576,
+      "listingPerUnit": 0,
+      "cm2": -0.5131,
+      "cm2Pct": -0.1692,
+      "breakEvenConsumerPrice": 3.91,
+      "firstPoUnits": 1753.85,
+      "warnings": [
+        "Own D2C site (6-packs): CM2 is negative (-0.51 per unit).",
+        "Own D2C site (6-packs): only 45% of the consumer price reaches the brand — models built on consumer price overstate revenue."
+      ]
+    }
+  ],
+  "blended": {
+    "cm1": 0.0602,
+    "cm1Pct": 0.0198,
+    "cm2": -0.1097,
+    "cm2Pct": -0.0362,
+    "monthlyUnits": 2600
+  },
+  "moq": {
+    "units": 12000,
+    "daysOfCover": 131.54,
+    "sellableWindowDays": 60,
+    "expiryRisk": true,
+    "unitsAtRiskOfExpiry": 6200
+  },
+  "workingCapital": {
+    "firstPoCost": 15600,
+    "dio": 58,
+    "dsoWeighted": 51.08,
+    "dpo": 31.5,
+    "cashConversionCycleDays": 77.58,
+    "peakCashRequired": 15546.52,
+    "peakCashWeek": 6,
+    "breakevenWeek": null
+  },
+  "cashWeeks": [
+    {
+      "week": 0,
+      "cashOut": 4680,
+      "cashIn": 0,
+      "cumulative": -4680,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 1,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -4680,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 2,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -4680,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 3,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -4680,
+      "unitsSold": 0,
+      "inventoryUnits": 0
+    },
+    {
+      "week": 4,
+      "cashOut": 103.04,
+      "cashIn": 95.42,
+      "cumulative": -4687.62,
+      "unitsSold": 606.67,
+      "inventoryUnits": 10793.33
+    },
+    {
+      "week": 5,
+      "cashOut": 103.04,
+      "cashIn": 133.59,
+      "cumulative": -4657.07,
+      "unitsSold": 606.67,
+      "inventoryUnits": 10186.67
+    },
+    {
+      "week": 6,
+      "cashOut": 11023.04,
+      "cashIn": 133.59,
+      "cumulative": -15546.52,
+      "unitsSold": 606.67,
+      "inventoryUnits": 9580
+    },
+    {
+      "week": 7,
+      "cashOut": 103.04,
+      "cashIn": 133.59,
+      "cumulative": -15515.98,
+      "unitsSold": 606.67,
+      "inventoryUnits": 8973.33
+    },
+    {
+      "week": 8,
+      "cashOut": 103.04,
+      "cashIn": 133.59,
+      "cumulative": -15485.43,
+      "unitsSold": 606.67,
+      "inventoryUnits": 8366.67
+    },
+    {
+      "week": 9,
+      "cashOut": 103.04,
+      "cashIn": 133.59,
+      "cumulative": -15454.88,
+      "unitsSold": 606.67,
+      "inventoryUnits": 7760
+    },
+    {
+      "week": 10,
+      "cashOut": 103.04,
+      "cashIn": 133.59,
+      "cumulative": -15424.33,
+      "unitsSold": 606.67,
+      "inventoryUnits": 7153.33
+    },
+    {
+      "week": 11,
+      "cashOut": 103.04,
+      "cashIn": 133.59,
+      "cumulative": -15393.78,
+      "unitsSold": 606.67,
+      "inventoryUnits": 6546.67
+    },
+    {
+      "week": 12,
+      "cashOut": 73.6,
+      "cashIn": 447.77,
+      "cumulative": -15019.61,
+      "unitsSold": 433.33,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 13,
+      "cashOut": 0,
+      "cashIn": 733.09,
+      "cumulative": -14286.52,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 14,
+      "cashOut": 0,
+      "cashIn": 733.09,
+      "cumulative": -13553.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 15,
+      "cashOut": 0,
+      "cashIn": 733.09,
+      "cumulative": -12820.34,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 16,
+      "cashOut": 0,
+      "cashIn": 733.09,
+      "cumulative": -12087.25,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 17,
+      "cashOut": 0,
+      "cashIn": 733.09,
+      "cumulative": -11354.16,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 18,
+      "cashOut": 0,
+      "cashIn": 733.09,
+      "cumulative": -10621.07,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 19,
+      "cashOut": 0,
+      "cashIn": 733.09,
+      "cumulative": -9887.97,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 20,
+      "cashOut": 0,
+      "cashIn": 733.09,
+      "cumulative": -9154.88,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 21,
+      "cashOut": 0,
+      "cashIn": 209.45,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 22,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 23,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 24,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 25,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 26,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 27,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 28,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 29,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 30,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 31,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 32,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 33,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    },
+    {
+      "week": 34,
+      "cashOut": 0,
+      "cashIn": 0,
+      "cumulative": -8945.43,
+      "unitsSold": 0,
+      "inventoryUnits": 6113.33
+    }
+  ],
+  "cells": {
+    "cogs.landed": 1.3684,
+    "ch.retail.consumerPrice": 3.2,
+    "ch.retail.exTaxPrice": 3.0332,
+    "ch.retail.priceToRetailer": 1.9716,
+    "ch.retail.priceToDistributor": 1.5773,
+    "ch.retail.platformCommission": 0,
+    "ch.retail.paymentFee": 0,
+    "ch.retail.fulfilment": 0,
+    "ch.retail.outboundFreight": 0.12,
+    "ch.retail.netRealisation": 1.4573,
+    "ch.retail.netRealisationAfterReturns": 1.4281,
+    "ch.retail.netRealisationPctOfConsumerPrice": 0.4463,
+    "ch.retail.cm1": 0.0597,
+    "ch.retail.cm1Pct": 0.0197,
+    "ch.retail.adPerUnit": 0.096,
+    "ch.retail.listingPerUnit": 0,
+    "ch.retail.cm2": -0.0363,
+    "ch.retail.cm2Pct": -0.012,
+    "ch.retail.firstPoUnits": 9646.15,
+    "ch.retail.breakEvenConsumerPrice": 3.28,
+    "ch.d2c.consumerPrice": 3.2,
+    "ch.d2c.exTaxPrice": 3.0332,
+    "ch.d2c.priceToRetailer": 3.0332,
+    "ch.d2c.priceToDistributor": 3.0332,
+    "ch.d2c.platformCommission": 0,
+    "ch.d2c.paymentFee": 0.0576,
+    "ch.d2c.fulfilment": 0.6,
+    "ch.d2c.outboundFreight": 0.9,
+    "ch.d2c.netRealisation": 1.4756,
+    "ch.d2c.netRealisationAfterReturns": 1.4313,
+    "ch.d2c.netRealisationPctOfConsumerPrice": 0.4473,
+    "ch.d2c.cm1": 0.0629,
+    "ch.d2c.cm1Pct": 0.0207,
+    "ch.d2c.adPerUnit": 0.576,
+    "ch.d2c.listingPerUnit": 0,
+    "ch.d2c.cm2": -0.5131,
+    "ch.d2c.cm2Pct": -0.1692,
+    "ch.d2c.firstPoUnits": 1753.85,
+    "ch.d2c.breakEvenConsumerPrice": 3.91,
+    "blended.cm1": 0.0602,
+    "blended.cm1Pct": 0.0198,
+    "blended.cm2": -0.1097,
+    "blended.cm2Pct": -0.0362,
+    "blended.monthlyUnits": 2600,
+    "moq.units": 12000,
+    "moq.daysOfCover": 131.54,
+    "moq.sellableWindowDays": 60,
+    "moq.unitsAtRiskOfExpiry": 6200,
+    "moq.expiryRisk": 1,
+    "wc.firstPoCost": 15600,
+    "wc.dio": 58,
+    "wc.dsoWeighted": 51.08,
+    "wc.dpo": 31.5,
+    "wc.cashConversionCycleDays": 77.58,
+    "wc.peakCashRequired": 15546.52,
+    "wc.peakCashWeek": 6,
+    "cash.w0.cumulative": -4680,
+    "cash.w1.cumulative": -4680,
+    "cash.w2.cumulative": -4680,
+    "cash.w3.cumulative": -4680,
+    "cash.w4.cumulative": -4687.62,
+    "cash.w5.cumulative": -4657.07,
+    "cash.w6.cumulative": -15546.52,
+    "cash.w7.cumulative": -15515.98,
+    "cash.w8.cumulative": -15485.43,
+    "cash.w9.cumulative": -15454.88,
+    "cash.w10.cumulative": -15424.33,
+    "cash.w11.cumulative": -15393.78,
+    "cash.w12.cumulative": -15019.61,
+    "cash.w13.cumulative": -14286.52,
+    "cash.w14.cumulative": -13553.43,
+    "cash.w15.cumulative": -12820.34,
+    "cash.w16.cumulative": -12087.25,
+    "cash.w17.cumulative": -11354.16,
+    "cash.w18.cumulative": -10621.07,
+    "cash.w19.cumulative": -9887.97,
+    "cash.w20.cumulative": -9154.88,
+    "cash.w21.cumulative": -8945.43,
+    "cash.w22.cumulative": -8945.43,
+    "cash.w23.cumulative": -8945.43,
+    "cash.w24.cumulative": -8945.43,
+    "cash.w25.cumulative": -8945.43,
+    "cash.w26.cumulative": -8945.43,
+    "cash.w27.cumulative": -8945.43,
+    "cash.w28.cumulative": -8945.43,
+    "cash.w29.cumulative": -8945.43,
+    "cash.w30.cumulative": -8945.43,
+    "cash.w31.cumulative": -8945.43,
+    "cash.w32.cumulative": -8945.43,
+    "cash.w33.cumulative": -8945.43,
+    "cash.w34.cumulative": -8945.43
+  },
+  "warnings": [
+    "Épiceries fines & organic retail: CM2 is negative (-0.04 per unit).",
+    "Épiceries fines & organic retail: only 45% of the consumer price reaches the brand — models built on consumer price overstate revenue.",
+    "Own D2C site (6-packs): CM2 is negative (-0.51 per unit).",
+    "Own D2C site (6-packs): only 45% of the consumer price reaches the brand — models built on consumer price overstate revenue.",
+    "MOQ covers 132 days of sales but only 60 days are sellable before retailer shelf-life cut-off — ~6200 units at risk.",
+    "Blended CM2 is negative — the first run loses money on every unit even before overheads.",
+    "First production run does not pay itself back within the 240-day horizon."
+  ]
+}
