@@ -1,0 +1,18 @@
+{
+  "_note": "FICTIONAL founder briefs for the three demo fixtures. Only the numbers marked founder_input in the fixture appear here.",
+  "nourish-bar-in": {
+    "region": "IN",
+    "category": "food",
+    "brief": "I'm Ananya, a student founder at VIT. Nourish Bar is a 40 g high-protein bar (peanut, dates, whey) with an MRP of ₹60. My co-packer in Pune quoted a minimum order of 10,000 bars, 50% advance with the balance due 30 days after the PO, and 21 days from PO to finished goods. Ingredients cost me about ₹14 per bar and the printed wrapper plus carton about ₹3.5 per bar. Shelf life is 150 days. I want to launch on Blinkit first, then Amazon.in and my own D2C website. I haven't been charged a listing fee or commission on the website, and Blinkit buys through a distributor."
+  },
+  "kombu-fr": {
+    "region": "FR",
+    "category": "beverage",
+    "brief": "Kombu is a raw, organic kombucha in a 330 ml glass bottle, retail price €3.20 in Paris. A contract brewer in Normandy can produce a first run of 12,000 bottles: 30% deposit, balance 45 days after the order, and 28 days lead time. Ingredients (tea, sugar, SCOBY, fruit) are about €0.35 per bottle; bottle, cap and label are €0.42. Shelf life is 120 days chilled. I plan to sell through épiceries fines and organic shops via a regional distributor, plus 6-packs on my own website."
+  },
+  "glow-uae": {
+    "region": "AE",
+    "category": "personal_care",
+    "brief": "Glow is a 30 ml vitamin C face serum for the GCC market, priced at AED 129. A licensed lab in Dubai will fill a minimum of 3,000 bottles with 50% deposit and the rest paid on delivery; lead time is 45 days including stability checks. Formula ingredients cost AED 9 per bottle and the airless pump bottle plus box AED 7. Shelf life is 720 days. Channels: Noon marketplace and my own Shopify D2C store."
+  }
+}
