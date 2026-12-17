@@ -8,7 +8,7 @@ Two people are enough. One is a data point; two is a comparison.
 
 Anyone who has not seen LANDED's output on either brand. If they have watched a demo, read the reveal, or been through this repo, their "blind guess" is not blind any more and their LANDED time is a second attempt, not a first.
 
-Do not use the four names in `REHEARSAL_REPLY_FORMS.md`. Those runs already know the answers.
+Do not reuse the four testers in `AGENT_TEST_RUNS.md`: their runs have already seen the answers.
 
 ## Assignment
 
