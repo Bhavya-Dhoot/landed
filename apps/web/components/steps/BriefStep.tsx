@@ -7,6 +7,22 @@ import { FIXTURES } from "@/lib/fixtures";
 import { ArrowDoodle, Btn, Card, Circled, Field, Kicker, Mark, inputCls } from "../doodle";
 
 const KIND_OPTIONS = ["d2c", "marketplace", "quick_commerce", "modern_trade", "general_trade", "export"] as const;
+const KIND_LABELS: Record<(typeof KIND_OPTIONS)[number], string> = {
+  d2c: "Own website (D2C)",
+  marketplace: "Marketplace",
+  quick_commerce: "Quick commerce",
+  modern_trade: "Modern trade (supermarkets)",
+  general_trade: "General trade (corner shops)",
+  export: "Export",
+};
+const CATEGORY_LABELS: Record<string, string> = {
+  food: "Food",
+  beverage: "Beverage",
+  personal_care: "Personal care",
+  home_care: "Home care",
+  supplement: "Supplement",
+  other: "Other",
+};
 const REGIONS: Record<string, { label: string; currency: IntakeSpec["currency"] }> = {
   IN: { label: "India (₹ INR)", currency: "INR" },
   FR: { label: "France / EU (€ EUR)", currency: "EUR" },
@@ -114,6 +130,7 @@ function GuidedForm() {
   const [channels, setChannels] = useState([{ id: "d2c", name: "Own website", kind: "d2c" as (typeof KIND_OPTIONS)[number] }]);
   const valid = f.productName.trim() && f.packLabel.trim() && channels.every((c) => /^[a-z0-9_-]+$/.test(c.id) && c.name.trim());
   const num = (v: string) => (v.trim() && Number(v) > 0 ? Number(v) : null);
+  const demo = [...s.traces].reverse().find((t) => t.step === "intake")?.mode === "demo";
   function submit() {
     const spec: IntakeSpec = {
       productName: f.productName.trim(),
@@ -132,7 +149,12 @@ function GuidedForm() {
   return (
     <div className="max-w-[820px]" data-testid="guided-form">
       <Kicker n={1}>Guided form</Kicker>
-      <h1 className="disp text-[36px]">The AI couldn&apos;t produce a valid draft, so here&apos;s the form instead.</h1>
+      <h1 className="disp text-[36px]">{demo ? "No recording for this brief, so here\u2019s the form instead." : "The AI couldn\u2019t produce a valid draft, so here\u2019s the form instead."}</h1>
+      {demo && (
+        <p className="hand mt-2 text-[19px]">
+          This site runs in demo mode: the AI steps replay recordings of the three sample brands, so a brief of your own lands here. Fill in the form and the engine models it live.
+        </p>
+      )}
       <p className="hand mt-2 text-[19px] text-muted">Nothing is lost. Fill in what you know; leave numbers blank if you don&apos;t know them.</p>
       <Card seed="guided" className="mt-6" tone="white">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -140,7 +162,7 @@ function GuidedForm() {
           <Field label="Pack (e.g. 40 g bar)"><input className={inputCls} value={f.packLabel} onChange={(e) => setF({ ...f, packLabel: e.target.value })} /></Field>
           <Field label="Category">
             <select className={inputCls} value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })}>
-              {["food", "beverage", "personal_care", "home_care", "supplement", "other"].map((c) => <option key={c}>{c}</option>)}
+              {Object.entries(CATEGORY_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </Field>
           <Field label="Market">
@@ -158,7 +180,7 @@ function GuidedForm() {
             <input className={inputCls} aria-label="channel id" value={c.id} onChange={(e) => setChannels(channels.map((x, j) => (j === i ? { ...x, id: e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, "") } : x)))} />
             <input className={inputCls} aria-label="channel name" value={c.name} onChange={(e) => setChannels(channels.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
             <select className={inputCls} value={c.kind} onChange={(e) => setChannels(channels.map((x, j) => (j === i ? { ...x, kind: e.target.value as (typeof KIND_OPTIONS)[number] } : x)))}>
-              {KIND_OPTIONS.map((k) => <option key={k}>{k}</option>)}
+              {KIND_OPTIONS.map((k) => <option key={k} value={k}>{KIND_LABELS[k]}</option>)}
             </select>
             <Btn variant="ghost" onClick={() => setChannels(channels.filter((_, j) => j !== i))} disabled={channels.length === 1}>✕</Btn>
           </div>

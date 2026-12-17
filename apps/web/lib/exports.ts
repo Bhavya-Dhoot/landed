@@ -6,7 +6,7 @@ import { calibrate, type ModelInput, type ModelResult } from "@landed/engine";
 import type { LandedState } from "./store";
 import { inputPaths, getAssumed, fieldOf } from "./model";
 import { describeCell } from "./cells";
-import { money, pct, duration } from "./format";
+import { money, pct, duration, tidyProse } from "./format";
 
 const VERDICT: Record<string, string> = { go: "GO", modify: "MODIFY", no_go: "NO-GO" };
 
@@ -67,7 +67,7 @@ export function memoMarkdown(s: LandedState, input: ModelInput, r: ModelResult):
   L.push("");
   L.push("## Top risks (red team, grounded in engine cells)");
   if (s.redteam?.kept.length) {
-    for (const c of s.redteam.kept) L.push(`- **[${c.severity}] ${c.title}.** ${c.narrative} _Question: ${c.question}_ (cells: ${c.cellRefs.join(", ")})`);
+    for (const c of s.redteam.kept) L.push(`- **[${c.severity}] ${tidyProse(c.title)}.** ${tidyProse(c.narrative)} _Question: ${tidyProse(c.question)}_ (cells: ${c.cellRefs.join(", ")})`);
   } else L.push("- (red team not run)");
   if (s.redteam?.dropped.length) L.push(`- ${s.redteam.dropped.length} claim(s) removed for being ungrounded (see audit log).`);
   L.push("");

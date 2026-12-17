@@ -177,7 +177,7 @@ function ChannelWaterfalls({ input, r }: { input: ModelInput; r: ModelResult }) 
         <Waterfall c={c} listPrice={input.product.consumerPrice.value} currency={cur} />
         <div className="space-y-2 text-[14px]">
           <p className="hand text-[20px] leading-tight">
-            Of a {money(input.product.consumerPrice.value, cur)} list price, <CellNum id={`ch.${c.id}.netRealisationAfterReturns`} r={r} currency={cur} /> reaches you (
+            Of a list price of {money(input.product.consumerPrice.value, cur)}, <CellNum id={`ch.${c.id}.netRealisationAfterReturns`} r={r} currency={cur} /> reaches you (
             <CellNum id={`ch.${c.id}.netRealisationPctOfConsumerPrice`} r={r} currency={cur} />).
           </p>
           <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-t-2 border-ink pt-2">

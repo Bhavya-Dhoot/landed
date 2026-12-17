@@ -26,17 +26,17 @@ Deadline: **Fri 18 Dec 2026, 17:00 CET** (target: submit by 15:00 CET). ✅ done
 | Memo has verbatim decision, calibration, grounded risks, provenance counts | ✅ | e2e checks the memo and the 4 downloads |
 | AI Disclosure: every model, provider, role, plan, measured calls/tokens, Claude Code as build-time | ✅ | `docs/AI_DISCLOSURE.md` |
 | Time-Saved Report with raw table, n, median, limitations | 🧑 | Needs user tests |
-| Video ≤ 3:00 showing all 3 checkpoints | 🧑 | Script ready |
+| Video ≤ 3:00 showing all 3 checkpoints | 🧑 | Done: https://youtu.be/GfDH-n5J9Hg (2:56) |
 | Architecture PNG in repo and on Devpost | ✅ / 🧑 | Upload `docs/architecture.png` to Devpost |
 | All team members registered; submitted before 17:00 CET | 🧑 | Teams of 2–4 enrolled students; every member registered on Devpost |
 
 ## Pre-submit checks (BUILD_PLAN)
-- [x] `pnpm check && pnpm e2e` green locally (18 + 9 + 39 unit tests, 6 e2e)
+- [x] `pnpm check && pnpm e2e` green locally (18 + 9 + 42 unit tests, 6 e2e)
 - [x] `grep -RniE "health factory" data apps` → nothing
 - [x] No Anthropic/Claude identifiers in `apps/` or `packages/` source
 - [x] CI green on GitHub (https://github.com/Bhavya-Dhoot/landed/actions)
 - [x] Public URL → all 3 brands → memo, and `/judge` (Playwright against the live deployment, no login)
-- [ ] Video ≤ 3:00 shows CP1, CP2, CP3
+- [x] Video ≤ 3:00 shows CP1, CP2, CP3 (https://youtu.be/GfDH-n5J9Hg, 2:56)
 - [ ] Teammates registered; ≥ 2 h buffer before 17:00 CET
 
 ## Decisions only you can make

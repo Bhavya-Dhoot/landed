@@ -8,7 +8,7 @@ import disclosure from "@/content/disclosure.json";
 import { BoilDefs, Btn, Card, Chip, Kicker, Mark, Stamp } from "./doodle";
 
 const REPO = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/Bhavya-Dhoot/landed";
-const VIDEO = process.env.NEXT_PUBLIC_VIDEO_URL ?? "";
+const VIDEO = process.env.NEXT_PUBLIC_VIDEO_URL || "https://youtu.be/GfDH-n5J9Hg";
 const doc = (p: string) => (REPO.includes("github.com/") && REPO.split("/").length > 4 ? `${REPO.replace(/\/$/, "")}/blob/main/${p}` : `#${p}`);
 
 interface RunSummary {

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useLanded } from "@/lib/store";
 import { api } from "@/lib/api";
 import { describeCell } from "@/lib/cells";
+import { tidyProse } from "@/lib/format";
 import { Btn, Card, Kicker, Mark, Stamp } from "../doodle";
 import { CellNum, useModel } from "./RevealStep";
 
@@ -57,10 +58,10 @@ export function RedTeamStep() {
               <Card key={c.title} seed={`rt-${i}`} tone="white" className="pop">
                 <div className="flex items-center gap-3">
                   <Stamp tone={c.severity === "high" ? "risk" : "ink"}>{c.severity}</Stamp>
-                  <h3 className="text-[18px] font-bold leading-tight">{c.title}</h3>
+                  <h3 className="text-[18px] font-bold leading-tight">{tidyProse(c.title)}</h3>
                 </div>
-                <p className="mt-2 text-[15px] leading-relaxed">{c.narrative}</p>
-                <p className="hand mt-3 text-[20px] leading-tight">→ {c.question}</p>
+                <p className="mt-2 text-[15px] leading-relaxed">{tidyProse(c.narrative)}</p>
+                <p className="hand mt-3 text-[20px] leading-tight">→ {tidyProse(c.question)}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {c.cellRefs.map((ref) => (
                     <button

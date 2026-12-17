@@ -33,4 +33,4 @@ pnpm eval -- --n 2 --provider gemini
 ```
 
 ## Deterministic reliability (measured every CI run)
-18 engine tests (incl. 3 golden fixtures) · 9 agent-core tests · 39 web tests (flow guards, store, pipeline chaos: 429 failover, JSON repair, all-down → form, citation tamper/range/path, grounding, rate limit) · 6 Playwright e2e tests on the recorded demo.
+18 engine tests (incl. 3 golden fixtures) · 9 agent-core tests · 42 web tests (flow guards, store, display formatting, pipeline chaos: 429 failover, JSON repair, all-down → form, citation tamper/range/path, grounding, rate limit) · 6 Playwright e2e tests on the recorded demo.
