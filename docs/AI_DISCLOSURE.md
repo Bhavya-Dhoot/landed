@@ -22,7 +22,7 @@
 |---|---|---|
 | Claude Code (Anthropic) | Claude Max subscription | Scaffolding the web app, writing tests, prompts and docs drafts, refactors. Never called by the app; CI greps `apps/` and `packages/` for Anthropic/Claude identifiers and fails if any appear. |
 | Claude (claude.ai, research mode) | Claude Max subscription | Hackathon research and idea selection. |
-| MEASURED: any other tool used by the team | | |
+| Testers' own AI agents (their choice of tool) | Theirs | Testing only, outside the app: ran the test kit end to end (spreadsheet task + live LANDED run). See [AGENT_TEST_RUNS.md](AGENT_TEST_RUNS.md). |
 
 ## Data
 Fixtures are fictional. Free-tier prompts may be used by providers to improve their models outside the EEA/UK/CH — the brief screen warns users not to paste confidential numbers, and emails/phone numbers are stripped before any call.

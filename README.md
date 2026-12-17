@@ -12,7 +12,7 @@ Entry for the *AI Agents for Founders Challenge, HETIC 2026*.
 | **Try it (no key, demo mode)** | https://landed-omega-six.vercel.app · judge control room: https://landed-omega-six.vercel.app/judge |
 | **Video (≤ 3 min)** | [Full demo run, 2:56](https://youtu.be/GfDH-n5J9Hg) · 30-second teaser: [brag-output/brag.mp4](brag-output/brag.mp4) |
 | **Architecture** | [docs/architecture.png](docs/architecture.png) |
-| **Docs** | [AI Disclosure](docs/AI_DISCLOSURE.md) · [Time-Saved Report](docs/TIME_SAVED_REPORT.md) · [Human Judgment](docs/HUMAN_JUDGMENT.md) · [Responsible AI](docs/RESPONSIBLE_AI.md) · [Evals](docs/EVALS.md) · [Engine](docs/ENGINE.md) |
+| **Docs** | [AI Disclosure](docs/AI_DISCLOSURE.md) · [Time-Saved Report](docs/TIME_SAVED_REPORT.md) · [Agent-run tests](docs/AGENT_TEST_RUNS.md) · [Test kit](docs/USER_TEST_KIT.md) · [Human Judgment](docs/HUMAN_JUDGMENT.md) · [Responsible AI](docs/RESPONSIBLE_AI.md) · [Evals](docs/EVALS.md) · [Engine](docs/ENGINE.md) |
 
 ## 30-second pitch
 Most first-time consumer brands model revenue on the price printed on the pack. In the recorded demo of the fictional Nourish Bar (₹60 MRP), **only ₹15.47 of each bar reaches the brand on Amazon.in**, every own-website order **loses ₹4.70 before the bar has cost anything** (shipping a single bar), and the founder needs **₹2.83 L in the bank, 1.9× their guess**. LANDED shows that in minutes, makes the founder commit a guess first, deletes any number it can't ground, and leaves the go / modify / no-go call to them.

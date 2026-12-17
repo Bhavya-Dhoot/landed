@@ -39,7 +39,9 @@ Three checkpoints the agent cannot skip or fill: a timestamped blind call before
 
 ## Time saved
 **Measured so far (machine side):** for the 3-channel Nourish Bar brief, a correct first-PO model needs 49 inputs and 110 output numbers, including a 240-day daily cash simulation and a 28-run sensitivity analysis: each one a formula a founder would write and check by hand in a spreadsheet. LANDED's engine computes all of it in 0.04 ms (sensitivity ≈ 2 ms); live AI model time is 1.8–4.0 min per run (0 in demo mode); a complete scripted run from brief to exported memo took 2 min 30 s on the in-app timer (a demo operator, not a founder deciding).
-**Not measured yet:** founder timings, manual spreadsheet vs LANDED (n = 0). We state no time-saving figure until they are measured. Full report: [docs/TIME_SAVED_REPORT.md](https://github.com/Bhavya-Dhoot/landed/blob/main/docs/TIME_SAVED_REPORT.md).
+**Tested end to end by four testers' AI agents** (each ran both tasks of our test kit: a spreadsheet model of one sample brand, a full LANDED run on the other). Against the engine on the same brand, the spreadsheets overstated Kombu's retail margin by 25–28 points (engine: −1.5% CM2, so every bottle sold through retail loses money) and missed D2C by 22–76 points in all four runs, while their cash totals came within 0.87–1.11×: the total looked right while the channel margins underneath it were wrong. The testers' own ratings (median, 1–5): changed a decision 5 · made me think harder 4 · trust where the numbers come from 4 · could use it alone 3.5. Details: [docs/AGENT_TEST_RUNS.md](https://github.com/Bhavya-Dhoot/landed/blob/main/docs/AGENT_TEST_RUNS.md).
+
+**Not measured yet:** founder timings, manual spreadsheet vs LANDED by a human (n = 0); agent run times are not a founder's pace, so we state no time-saving figure until they are measured. Full report: [docs/TIME_SAVED_REPORT.md](https://github.com/Bhavya-Dhoot/landed/blob/main/docs/TIME_SAVED_REPORT.md).
 
 ## AI Disclosure
 | Where | Model | Plan | Role | Calls / run |
@@ -50,6 +52,7 @@ Three checkpoints the agent cannot skip or fill: a timestamped blind call before
 | Arithmetic | None — deterministic TypeScript | — | Every number | 0 |
 | Build time only | Claude Code (Anthropic), Claude Max subscription | Paid, build-time | Writing code, tests and docs; never called by the app (CI guard) | 0 at runtime |
 | Build time only | Claude on claude.ai (Anthropic), Claude Max subscription | Paid, build-time | Hackathon research and idea selection | 0 at runtime |
+| Testing only | Testers' own AI agents | Theirs | Ran the test kit end to end (agent-run tests) | 0 at runtime |
 
 Measured per run: 3 LLM calls, 0 repairs, ≈ 6,950 tokens (5,861–8,656). Full statement: `docs/AI_DISCLOSURE.md`.
 

@@ -14,7 +14,12 @@ LANDED is built so the founder **thinks harder**, not less. The agent never deci
 L0 inform → L1 suggest (agent) → L2 confirm → L3 decide (founder only) → L4 external action (nobody, by design: no tool can email, order or pay).
 
 ## Evidence it works
-MEASURED: calibration scores, decisions changed after the reveal, and survey quotes from the user tests (`docs/USER_TEST_PROTOCOL.md`).
+From four agent-run tests of the kit ([`AGENT_TEST_RUNS.md`](AGENT_TEST_RUNS.md)):
+- **The checkpoints held in every run.** Each run saved a blind call before the reveal, confirmed the five locked drivers, and recorded its own go / modify / no-go per channel; no decision was written by the app.
+- **The blind call exposed the gap.** Calibration scores were 75, 69, 54 and 44 out of 100. On Kombu, blind guesses of 15–20% retail CM2 met an engine figure of −1.5%; both Kombu runs ended in no-go or modify on retail.
+- **The testers' own ratings** (median, 1–5): "I changed a decision" 5, "LANDED made me think harder" 4.
+
+Founder sessions (protocol: `docs/USER_TEST_PROTOCOL.md`) will add human calibration scores; none are reported until they run.
 
 For reference, the sample founders' blind calls vs the model in the recorded demo (fictional brands; engine output on Gemini-drafted assumptions):
 
