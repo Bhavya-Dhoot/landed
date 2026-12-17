@@ -40,7 +40,7 @@ pnpm dev                       # http://localhost:3000
 Modes: `LANDED_MODE=demo` (default; recorded responses or fictional fixture data, 0 LLM calls) · `live` (Gemini free → OpenRouter :free → Groq free → Ollama → replay; 5 live runs/IP/day + `LANDED_DAILY_CAP`) · `local` (Ollama only).
 
 ```bash
-pnpm check      # typecheck + 66 unit tests + benchmark-pack integrity
+pnpm check      # typecheck + 69 unit tests + benchmark-pack integrity
 pnpm e2e        # Playwright, demo mode, all 3 sample brands
 pnpm record     # record demo replays with a free model (needs GEMINI_API_KEY or --provider ollama)
 pnpm eval       # prompt evals → docs/EVALS.md
@@ -56,7 +56,7 @@ pnpm eval       # prompt evals → docs/EVALS.md
 |---|---|---|
 | Engine | 15 hand-verified maths/monotonicity/validation tests + 3 golden fixtures | ✅ 18 |
 | Agent core | Router failover/backoff, JSON extraction, repair loop, StepFailed, citation accept/reject/tamper, grounding keep/drop | ✅ 9 |
-| Web | Flow guards, "API never writes the decision", fixture → golden round-trip, pipeline chaos (429 failover, repair, all-down → form), verifier vs the committed pack, grounding, rate limit | ✅ 39 |
+| Web | Flow guards, "API never writes the decision", fixture → golden round-trip, pipeline chaos (429 failover, repair, all-down → form), verifier vs the committed pack, grounding, rate limit, display formatting | ✅ 42 |
 | E2E (Playwright, demo) | Per brand: full run to memo + 4 downloads; **no engine number visible before the blind call**; locked rows block Continue; no default verdict; audit log proves order. Plus skip path, guided-form fallback, `/judge` | ✅ 6 |
 | CI | install → check → **no-Claude-at-runtime grep** → no-confidential-data grep → build → e2e | `.github/workflows/ci.yml` |
 | Prompt evals | Recording run on Gemini 3.6 Flash: 9/9 steps schema-valid first try, 0 repairs, ≈ 6,950 tokens/run, 6/6 model citations verified, 1 real ungrounded claim deleted. N=5 repeats pending the free daily quota | ✅ / ⏳ [docs/EVALS.md](docs/EVALS.md) |
@@ -64,6 +64,15 @@ pnpm eval       # prompt evals → docs/EVALS.md
 
 ## AI disclosure (summary)
 Runtime: free models only (Gemini free tier primary; OpenRouter `:free`, Groq free and local Ollama as fallbacks), 3 calls per run (≤ 6 with repairs), 0 in demo mode. **No model does arithmetic.** Build time only: Claude Code on a Claude Max subscription. The app never calls it, and CI fails if Anthropic/Claude identifiers appear in `apps/` or `packages/`. Full table: [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md).
+
+## Pre-existing components and licenses
+Declared as the rules require:
+- **Our own build kit:** the first commit (`PRD.md`, `BUILD_PLAN.md`, `packages/engine`, `packages/agent-core`, 27 tests) is the team's kit written for this challenge, with Claude Code at build time (see the AI disclosure). Everything after it was built on top in the submission period.
+- **Open-source libraries:** Next.js, React, Tailwind CSS, Recharts, Zustand, zod, Vitest, Playwright, tsx (see each `package.json`; all MIT or Apache-2.0).
+- **Fonts:** Archivo, Patrick Hand, JetBrains Mono, SIL Open Font License 1.1, self-hosted (`apps/web/app/fonts/LICENSE.txt`).
+- **Benchmark sources:** public pages snapshotted by `scripts/snapshot-source.mjs` only so the verifier can prove a quote; URL, retrieval time and hash are recorded in `data/benchmarks/`.
+
+LANDED itself is released under the [MIT License](LICENSE): anyone can reuse it.
 
 ## Non-goals
 Not financial, tax or legal advice. No demand forecasting (velocity is the founder's assumption, stress-tested). No accounts, database, payments, supplier contact or autonomous action. One SKU per run.

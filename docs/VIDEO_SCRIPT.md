@@ -13,5 +13,5 @@ Record the screen with OBS at 1280×720 using the Nourish Bar fixture in demo mo
 | 1:30 | **Reveal** (recorded demo, unedited Nourish run): on the D2C website every sale loses ₹4.70 before COGS; only ₹15.47 of ₹60 reaches you on Amazon.in; MOQ 65 days of stock vs 60 sellable (~700 units at risk); peak cash ₹2.83 L (1.9× the ₹1.5 L guess); doesn't pay back within 240 days; calibration 21/100 | "No model did this maths; deterministic code did. And here's how far off my gut was." |
 | 1:55 | Red team with cell chips; "1 claim removed for being ungrounded" (on Glow Serum the validator also deletes a real Gemini claim) | "The red team must point at a real number, or it's deleted." |
 | 2:10 | **CP3** founder types the decision; memo exports | "The decision is mine: Blinkit only after I get the MOQ down; Amazon and D2C not in the first run." |
-| 2:30 | Time-Saved numbers · "3 free LLM calls" · tests green · /judge | "Measured with N founders: X hours down to Y minutes. Free models, a no-key demo, open source." |
+| 2:30 | Time-Saved numbers · "3 free LLM calls" · tests green · /judge | "Every number traceable, three free LLM calls, a no-key demo, open source." (Time-saved figures live in `docs/TIME_SAVED_REPORT.md`.) |
 | 2:50 | Logo + links | "LANDED does the arithmetic and the sourcing. You make every call." |

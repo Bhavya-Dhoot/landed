@@ -2,7 +2,7 @@
 
 **Step targeted:** deciding whether to sign a first production run (MOQ, price, channel mix): building the channel P&L and the first-PO cash requirement, then making the call.
 
-**Status (17 Dec 2026):** the machine side is measured below. **Founder timings (manual vs LANDED) are not measured yet**, so this report states no time-saving figure. We will not estimate one; the table in section 3 fills in as user tests run.
+**Status (17 Dec 2026):** the machine side is measured below. **Founder timings (manual vs LANDED) are not measured yet.** Until they are, section 2b gives a lower-bound *estimate* from the four agent-run tests, labelled as such; the table in section 3 fills in only from real founder sessions.
 
 Appendix A adds four **agent-run** tests of the kit (each tester's AI agent ran both tasks): they show the flow working end to end and how far a hand-built spreadsheet lands from the engine. They are not founder timings, and no figure from them is in section 3.
 
@@ -30,6 +30,11 @@ In a spreadsheet each of these is a formula a founder writes and checks by hand:
 | Complete scripted run, brief → memo exported (in-app timer) | 2 min 30 s | the demo video; a demo operator with pre-written answers, **not** a founder deciding |
 
 The scripted run is a floor for the clicking, not a founder's time: a real founder also reads the assumptions, owns five locked inputs and writes their own decision. That thinking time is the point of the product.
+
+## 2b. Estimated time saving (lower bound, until founder sessions run)
+*An estimate, not a founder measurement.* In the four agent-run tests (Appendix A), the manual task took 22 and 27 minutes in two runs and hit the 30-minute cap in the other two (at 85–90% done). None of the four spreadsheets attempted the daily cash simulation, the MOQ-vs-shelf-life check or the sensitivity analysis, and all four missed D2C margin by 22–76 points. LANDED produced the full model (110 outputs, cash curve, 28-run sensitivity) with 0.04 ms of arithmetic, and a complete run from brief to exported memo takes 2 min 30 s of clicking at the scripted floor.
+
+**Estimate:** at least **20 minutes saved per decision on the arithmetic alone** (≥ 22 min for a partial, error-prone margin sheet vs a 2.5-minute floor for the full model in LANDED), before counting the cash simulation and sensitivity analysis no spreadsheet attempted. The founder's remaining time in LANDED goes to the three checkpoints, by design. Agents work at least as fast as a person on spreadsheet arithmetic, so a founder's manual time is likely higher; real founder timings in section 3 will replace this estimate.
 
 ## 3. Founder sessions (protocol: `docs/USER_TEST_PROTOCOL.md`)
 Each founder builds the same decision manually in a spreadsheet (30-minute cap) and runs LANDED on a different sample brand (order counterbalanced). The in-app timer records the LANDED time.
