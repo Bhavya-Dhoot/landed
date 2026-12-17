@@ -37,7 +37,7 @@ Deadline: **Fri 18 Dec 2026, 17:00 CET** (target: submit by 15:00 CET). ✅ done
 - [x] CI green on GitHub (https://github.com/Bhavya-Dhoot/landed/actions)
 - [x] Public URL → all 3 brands → memo, and `/judge` (Playwright against the live deployment, no login)
 - [x] Video ≤ 3:00 shows CP1, CP2, CP3 (https://youtu.be/GfDH-n5J9Hg, 2:56)
-- [x] Teammates registered; submitted 16 Dec 2026, well before 17:00 CET
+- [x] Teammates registered; entry submitted on Devpost before the deadline
 
 ## Decisions only you can make
 - **Storyboard18 snapshot:** `data/benchmarks/sources/in.blinkit.listing_fee.txt` stores the article's full page text so the verifier can prove the quote. Publishing it in a public repo redistributes the article. Options: keep it (cite + hash), or trim the snapshot to the quoted paragraph and re-run `snapshot-source.mjs` (the hash changes; verification still works if the quote is kept).
